@@ -7,7 +7,8 @@ description: Write and post comments on a GitHub pull request. Use when leaving 
 
 A pull request comment is one tagged, line-anchored note. Three rules, all of them checkable:
 
-1. It starts with a tag from the list below, followed by a colon.
+1. It starts with a tag from the list below, with the `(ai)` decoration when it applies, followed
+   by a colon.
 2. It is **70 words or fewer**.
 3. It makes **one** point, in language a reader outside this part of the codebase can follow.
 
@@ -44,6 +45,12 @@ has already given each finding its severity, and the tag is a direct lookup:
 
 No exceptions. If a tag looks wrong for the finding, the severity is wrong, and it is fixed in the
 review, not here. `thought:` is only for something that was never a finding.
+
+### Decoration follows audience
+
+A finding the review lists under **Auto-staged** carries `(ai)` between the tag and the colon,
+because the reviewer staged it without reading it. A comment the reviewer read before submitting
+has no decoration.
 
 ## Length and language
 

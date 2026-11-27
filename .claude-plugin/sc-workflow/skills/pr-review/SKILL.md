@@ -126,16 +126,15 @@ Good  (no finding: the spec is only an input, and the code is what gets reviewed
    in the files themselves when the diff alone is not enough to judge a change. Test files are
    reviewed in their own right, one test at a time. Reading them only to see what they cover is not
    a review of them.
-8. **Compile the feedback**, opening with the "What the PR does" summary, then the new pieces, then
-   the four severity groups below, written to `<scratchpad>/review-<pr>.md`. That file is the single source the review is published from. It
-   ends with a "Files examined / commands run" section listing the skills loaded and the `CLAUDE.md`
-   files read, inline reviews included.
-9. **Publish the review exactly once**, as a single message carrying the summary, the new pieces
-   and all four groups. Never relay a
-   partial review: when findings arrive in pieces, accumulate them silently and publish when
-   complete.
+8. **Compile the feedback** in the order the Output Format gives, written to
+   `<scratchpad>/review-<pr>.md`. That file is the single source the review is published from. It
+   holds the full Auto-staged list.
+9. **Publish the review exactly once**, as a single message carrying every section, with the
+   Auto-staged section reduced to its count line. Never relay a partial review: when findings
+   arrive in pieces, accumulate them silently and publish when complete.
 10. **Stage the findings on the PR**, following the `sc-workflow:pr-comments` skill for how each comment is
-   written and posted. Drop the `[file:line]` prefix on the way across: the comment is anchored to
+   written and posted. Rethink decisions and For you findings are staged plain. Auto-staged
+   findings carry the `(ai)` decoration. Drop the `[file:line]` prefix on the way across: the comment is anchored to
    that line already, and a line number written into a comment body rots on the next commit. A
    finding that names no file and line stays in the session review only, and you say which ones
    those were. Never stage a finding an existing thread already raises, answered or not. Point to
@@ -237,63 +236,86 @@ check. They have to fix it to merge anyway, so a comment on it only adds noise.
 
 ## Output Format
 
-Below the ticket key and scope, and above every other section, open with what the PR does.
+The reviewer reads the review top to bottom and stops before Auto-staged. Everything above it is
+written for the reviewer's judgment. Everything in it is staged on the PR without being read.
 
-### 🧭 What the PR does
+```
+<ticket key> · Scope: <scope>
+🧭 How it's built
+⚖️ Decisions to judge
+↩️ Author pushback        (only when someone pushed back)
+👤 For you
+🤖 Auto-staged (ai)       (a count line)
+<status summary>
+```
 
-Two or three short paragraphs on **how** the developer built it, written from the code. The reviewer has
-already read the ticket, so never restate what the user sees or what the acceptance criteria ask
-for. Every sentence should tell the reader something the ticket could not. Answer these at a high
-level, skipping any that do not apply:
+### 🧭 How it's built
 
-- **Flow, before and after.** Which client called which endpoint, and what it calls now.
-- **Who decides.** Which layer and module owns each new rule (frontend or backend, and where), and
-  how the other layers learn the result: a flag in a response, a template variable, a status.
-- **What stays untouched.** Existing paths the change reuses or leaves as they were.
+Diagrams first, then two or three sentences, both on **how** the developer built it, written from
+the code. The reviewer has already read the ticket, so never restate what the user sees or what the
+acceptance criteria ask for.
 
-Do not judge here. Judgment belongs in the next section and the groups below.
+**Diagrams.** Mermaid, one question per diagram, at most 8 nodes. Draw only the ones the PR calls
+for:
+
+- **Flow, before and after.** A sequence diagram of which client calls which endpoint and what that
+  calls, once for the base branch and once for the PR. A new flow gets only the after diagram.
+- **Data model.** An ER diagram of the models and relations the PR adds or changes, only when it
+  has a migration.
+- **Status transitions.** A state diagram, only when the PR adds or changes the transitions of a
+  status field.
+
+A diagram that needs more than 8 nodes is split by question, never grown. A PR with nothing to
+draw, such as a rename or a test-only change, gets no diagram.
+
+**Sentences.** Say what the diagrams cannot: which layer and module owns each new rule, how the
+other layers learn the result (a flag in a response, a template variable, a status), and which
+existing paths stay untouched.
 
 ```
 Bad   Non-IH vendors now accept a job with one confirmed click, and RMs get a plain "Manually
       Confirm" button on the card. IH vendors keep the scheduling flow.
       (restates the acceptance criteria)
 Good  The backend owns the IH/non-IH split. `requires_an_appointment` in
-      vendor_assignment_helpers.py sends an `appointment_required` flag to the email template, 
-      and to the vendor assignment serializer. The frontend never checks the
-      vendor type, it only branches on that flag. Before, every accept went through the one legacy
-      `vendor-response/` endpoint, whose PATCH branched on the body to tell decline from booking.
-      Now a non-IH accept calls a new `PATCH vendor-response/acceptance/` instead.
+      vendor_assignment_helpers.py sends an `appointment_required` flag to the email template and
+      the vendor assignment serializer, and the frontend only branches on that flag. The legacy
+      `vendor-response/` PATCH still handles declines.
 ```
 
-### 🧩 New pieces and patterns
+### ⚖️ Decisions to judge
 
-One line per piece the next developer could reuse or copy: a new mixin, base class, permission,
-endpoint, a mechanism or pattern the codebase did not use before, etc. 
-Each line says what the piece does, then **Keep** or **Rethink**. Search for what already does the
-job first: a pattern invented for one ticket is usually worse than the one the codebase has. A piece
-is a **Rethink** when any of these holds, and every Rethink is also a finding in the groups below:
+At most five choices the developer could reasonably have made another way, ordered by how costly
+the choice is to change after merge. A decision is where a rule lives, a new piece the next
+developer could copy (a mixin, base class, permission, endpoint, model or pattern), the shape of the
+data, sync or async work, reuse or new code. A choice a codebase convention already settles is not
+a decision.
+
+Each entry says what was chosen and in which file, the alternative not taken, then **Keep** or
+**Rethink** with the reason. Search for what already does the job first: a pattern invented for one
+ticket is usually worse than the one the codebase has. A decision is a **Rethink** when any of these
+holds:
 
 - **Existing code already does the job.** Use that code instead.
 - **Existing code could be extended to do the job.** Extend it instead.
 - **It works around broken code.** Fix that code first, in its own PR.
 - **It works around a missing API capability**: the client merges requests, or filters, sorts or
-  searches what an endpoint returns. Add the capability to the endpoint in this
-  PR, as an Important finding. The next screen can use the API, but it would have to copy the
-  workaround.
+  searches what an endpoint returns. Add the capability to the endpoint in this PR. The next screen
+  can use the API, but it would have to copy the workaround.
+
+A Rethink is a finding with its own severity, Important unless it is Critical. It is staged on the
+PR and listed nowhere else in the review.
 
 ```
 Bad   `RestrictedColumnsMixin` hides the listed columns from roles that cannot read them. Keep.
-Good  `RestrictedColumnsMixin` patches a nested serializer that applies no read permissions.
-      Rethink: replace that serializer with the one that does (Important).
+Good  A new `RestrictedColumnsMixin` hides columns by patching a nested serializer that applies no
+      read permissions. Alternative: use the serializer that does. Rethink (Important): the mixin
+      works around that serializer instead of replacing it.
 
 Bad   The vendor loader fetches the default company and puts it in front of the vendor page. Keep.
-Good  The vendor loader merges two requests and repeats the server's search on the client,
-      because the endpoint cannot filter by several types. Rethink: add a `type__in` filter and
-      the ordering to the endpoint (Important).
+Good  The vendor loader merges two requests and repeats the server's search on the client.
+      Alternative: a `type__in` filter and the ordering on the endpoint. Rethink (Important): the
+      next screen would have to copy the workaround.
 ```
-
-When the author declined or pushed back on any earlier comment, open the review with this section,
-above the four groups. Leave it out when nobody pushed back.
 
 ### ↩️ Author pushback (your call)
 
@@ -302,9 +324,45 @@ above the four groups. Leave it out when nobody pushed back.
 
 Nothing in this section is staged on the PR. The reply is the reviewer's to write.
 
-Organize the rest of the feedback as a flat list under exactly these four groups. Every finding gets
-exactly one severity here, and `sc-workflow:pr-comments` turns it into the comment tag without
-second-guessing it, so the severity is final.
+### 👤 For you
+
+The findings that need the reviewer's judgment, each prefixed with its severity:
+
+- every **Critical** finding,
+- every finding from the Ticket context checklist,
+- every **[Question]** about the ticket or the design.
+
+Open the section with one line on the acceptance criteria: how many are covered, then each one
+partially covered or missing, with what is missing. Write "None" when nothing else is listed.
+
+- 🔴 **[file:line]** — the issue and what to do instead
+
+### 🤖 Auto-staged (ai)
+
+Every other finding, whatever its severity, and **every finding about a name**, even a name that
+lies. They are rule checks with a clear right answer, so the reviewer does not read them before they
+are staged. The published review shows only the count line. The review file keeps the full list,
+grouped by severity, for when the reviewer wants to check one.
+
+```
+🤖 Auto-staged (ai): 3 important, 6 suggestions, 4 nitpicks. Full list in <scratchpad>/review-<pr>.md
+```
+
+### Severity
+
+Every finding gets exactly one severity, whichever section lists it. `sc-workflow:pr-comments`
+turns it into the comment tag without second-guessing it, so the severity is final.
+
+- 🔴 **Critical (must fix).** Bugs, security vulnerabilities, data loss, broken functionality.
+- 🟡 **Important (should fix).** Problems that cost something real if left alone: duplicated logic
+  that must be kept in sync, a test that can pass without exercising its behavior, a document that
+  misstates shipped behavior, a name that lies, misleads or confuses, a name this PR made stale, or
+  code with no clear place to live.
+- 🟢 **Suggestion (nice to have).** Minor improvements and alternative approaches. Anything that
+  would let the next reader understand the code faster, however small the edit, is at least a
+  Suggestion.
+- ⚪ **Nitpick (free to ignore).** A fix that changes nothing about how well the code reads: a typo,
+  a stray import, a formatting slip, or a truthful, clear name that only breaks a naming convention.
 
 **Names, tests above all.** A name is judged on one question: is it truthful, clear and concise? A
 test name is how the next developer learns what the test is about, so it gets no discount.
@@ -323,36 +381,6 @@ Bad   Suggestion: "shows the status and vendor of a fire suppression assignment"
 Good  Nitpick: the same, because the name is true and clear and only breaks the one-outcome rule.
 ```
 
-### 🔴 Critical (must fix)
-
-Bugs, security vulnerabilities, data loss, broken functionality.
-
-- **[file:line]** — the issue and what to do instead
-
-### 🟡 Important (should fix)
-
-Performance, maintainability, and code quality problems that cost something real if left alone:
-duplicated logic that must be kept in sync, a test that can pass without exercising its behavior, a
-document that misstates shipped behavior. Readability problems belong here too, never under
-Suggestions: a name that lies, misleads or confuses, a name this PR made stale, or code with no
-clear place to live.
-
-- **[file:line]** — the issue and what to do instead
-
-### 🟢 Suggestions (nice to have)
-
-Minor improvements, alternative approaches worth considering. Anything that would let the next
-reader understand the code faster, however small the edit, is at least a Suggestion.
-
-- **[file:line]** — the suggestion and the reasoning behind it
-
-### ⚪ Nitpicks (free to ignore)
-
-A fix that changes nothing about how well the code reads: a typo, a stray import, a formatting slip,
-or a truthful, clear name that only breaks a naming convention.
-
-- **[file:line]** — the nitpick and the fix
-
 Rules:
 
 - Name the ticket key you reviewed against at the top of the review, and the scope you applied when
@@ -362,10 +390,9 @@ Rules:
   sufficient. No elaboration blocks.
 - For a finding that comes from ticket context, cite the acceptance criterion or the comment behind
   it, with its author and date, so the author can check the source.
-- Write "None" under a group that has no items.
 - Prefix an uncertain recommendation with **[Question]** to flag it for discussion.
 - No positives, praise, congratulations, or personal messages. Surface only what needs fixing. The
-  "What the PR does" summary and the Keep lines are description, not praise.
+  "How it's built" section and the Keep decisions are description, not praise.
 - End with a one or two sentence status summary, for example "3 critical issues to address before
   merge, mostly around input validation and error handling." Never recap every finding.
 
