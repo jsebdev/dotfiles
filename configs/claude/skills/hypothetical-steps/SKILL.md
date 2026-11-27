@@ -1,6 +1,7 @@
 ---
 name: hypothetical-steps
 description: Explain a problem, review comment, bug report, risk or idea as a numbered sequence of concrete steps, from the triggering event to the visible outcome, checked against the real code. Use when the user invokes /hypothetical-steps, asks for "hypothetical steps", "the steps that would break this", "walk me through how this happens", "what is the scenario", "how could this fail", or says they don't understand how a described problem would actually occur.
+disable-model-invocation: true
 ---
 
 # Hypothetical Steps

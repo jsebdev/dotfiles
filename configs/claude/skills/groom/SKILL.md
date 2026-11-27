@@ -1,3 +1,10 @@
+---
+name: groom
+description: Groom a Jira story for implementation readiness.
+disable-model-invocation: true
+argument-hint: "<Jira story key>"
+---
+
 # Groom Story
 
 Groom the Jira story $ARGUMENTS for implementation readiness.  You are helping

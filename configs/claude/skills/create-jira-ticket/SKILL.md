@@ -1,6 +1,7 @@
 ---
 name: create-jira-ticket
 description: Write and create one or more NEW Jira tickets with a structured user story format, or a bug report format for bugs. Use ONLY when the user wants to CREATE or WRITE new Jira tickets, user stories, bug reports, or requirements. Do NOT use for reading, fetching, viewing, or looking up existing Jira tickets.
+disable-model-invocation: true
 ---
 
 # Write Jira Tickets

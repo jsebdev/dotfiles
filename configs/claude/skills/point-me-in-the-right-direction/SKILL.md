@@ -1,6 +1,7 @@
 ---
 name: point-me-in-the-right-direction
 description: Get a short, fresh-eyes pointer toward a simpler approach, instead of a full solution. Use when the user invokes /point-me-in-the-right-direction, or asks whether there is a simpler or better way to do something they are already deep into. Thinks in a subagent with no conversation history so the answer is not anchored on the approach already under discussion. Language and stack agnostic.
+disable-model-invocation: true
 ---
 
 # Point Me In The Right Direction
