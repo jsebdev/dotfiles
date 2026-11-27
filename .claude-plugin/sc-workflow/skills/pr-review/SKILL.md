@@ -116,8 +116,9 @@ Good  (no finding: the spec is only an input, and the code is what gets reviewed
    that list to the files a path scope selects. Reduce the checklist to the sections a focus scope
    selects. Confirm both in one line before reviewing, for example "Reviewing 4 of 23 changed files
    under `api/`, security checks only."
-6. **Load the rules before reading the code.** For the files in scope, load every skill the
-   checklist names (for test files, the testing skills and any project test-placement skill), and
+6. **Load the rules before reading the code.** Call the Skill tool for `sc-workflow:software-designer-mindset`
+   and `sc-workflow:logging`, and for test files in scope, the testing skills and any project
+   test-placement skill. Load any other skill the checklist names for the files in scope, and
    read every `CLAUDE.md` on the path from the repository root to each changed file. A checklist
    item that names a skill counts as not applied until that skill is loaded in this session, and
    the review says so under "Files examined". Reading a rule from memory is how a whole category of
