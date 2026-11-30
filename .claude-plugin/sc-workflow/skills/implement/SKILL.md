@@ -19,6 +19,7 @@ Follow this systematic approach to implement features or bug fixes professionall
 - Read the ticket together with its comments through the Jira MCP server whose site matches the ticket: `getJiraIssue` with `comment` in `fields`
 - **Stop** when the ticket cannot be read: say what was tried and how it failed, and ask the developer for the key or a paste of the ticket with its comments
 - An answer recorded in a ticket comment outranks the description and the developer's request
+- When the ticket links a design (Figma or similar), open it, ideally through an MCP server for that tool. **Stop** when it cannot be opened: say what was tried and ask the developer for access, such as connecting the MCP server or sharing exports of the design. Never implement from the ticket text alone
 - Put the ticket key in the branch name, so the reviews in steps 7 and 9 find the ticket
 - Name the branch by the project's branch naming rule if the project has one
 - Otherwise create `feature/<descriptive-name>` or `bugfix/<descriptive-name>` in kebab-case (e.g., `feature/add-user-authentication`)
