@@ -43,4 +43,4 @@ alias ogc="open -a 'Google Chrome'"
 
 
 # Colima
-alias colima-start="colima start --memory 8 --cpu 6 --disk 100"
+alias colima-start="colima start --memory 10 --cpu 6 --disk 100"
