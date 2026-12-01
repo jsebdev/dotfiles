@@ -180,3 +180,11 @@ look_at_comments_in_current_pr() {
         end
     ]'
 }
+
+docker_prune_all() {
+  docker system df
+  docker volume prune --all
+  docker image prune --all
+  docker builder prune
+  docker system df
+}
