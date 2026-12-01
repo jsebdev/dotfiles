@@ -183,8 +183,8 @@ look_at_comments_in_current_pr() {
 
 docker_prune_all() {
   docker system df
-  docker volume prune --all
-  docker image prune --all
-  docker builder prune
+  docker volume prune --all --force
+  docker image prune --all --force
+  docker builder prune --force
   docker system df
 }
