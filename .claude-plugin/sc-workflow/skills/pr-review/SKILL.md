@@ -302,20 +302,28 @@ holds:
 - **It works around a missing API capability**: the client merges requests, or filters, sorts or
   searches what an endpoint returns. Add the capability to the endpoint in this PR. The next screen
   can use the API, but it would have to copy the workaround.
+- **A stronger design does the job better.** Judge the strongest alternative, not only a variant of
+  the chosen one: the one that enforces the rule on every path that writes the data, holds under
+  concurrent requests and growing data, or leaves less for the next developer to copy. Name what
+  switching costs, such as existing rows to clean up, so the reviewer can weigh it.
+
+A **Keep** says why the choice beats the alternative. "It meets the acceptance criterion" is no
+reason, because the alternative usually meets it too.
 
 A Rethink is a finding with its own severity, Important unless it is Critical. It is staged on the
 PR and listed nowhere else in the review.
 
 ```
-Bad   `RestrictedColumnsMixin` hides the listed columns from roles that cannot read them. Keep.
-Good  A new `RestrictedColumnsMixin` hides columns by patching a nested serializer that applies no
-      read permissions. Alternative: use the serializer that does. Rethink (Important): the mixin
-      works around that serializer instead of replacing it.
-
 Bad   The vendor loader fetches the default company and puts it in front of the vendor page. Keep.
 Good  The vendor loader merges two requests and repeats the server's search on the client.
       Alternative: a `type__in` filter and the ordering on the endpoint. Rethink (Important): the
       next screen would have to copy the workaround.
+
+Bad   Duplicates are blocked by a lookup before the insert. Alternative: a unique constraint.
+      Keep: it meets the ticket's "never two emails".
+Good  Duplicates are blocked by a lookup before the insert. Alternative: a unique constraint.
+      Rethink (Important): only the constraint holds for every write path and for two concurrent
+      requests. Cost: the migration must first resolve the duplicate rows already stored.
 ```
 
 ### ↩️ Author pushback (your call)
