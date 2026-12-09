@@ -62,7 +62,7 @@ Follow this systematic approach to implement features or bug fixes professionall
 
 ## 6. Pull Request Creation
 
-- Load the `sc-workflow:create-pr` skill first: a PR over 40 changed files is stopped and split
+- Load the `sc-workflow:create-pr` skill
 - Create PR using: `gh pr create --draft`
 - Use the project branch naming convention for the PR title if the project has one
 - Otherwise, use the convention: `<user>/<branch-name>`
