@@ -82,8 +82,9 @@ For each file you modify or create:
 
 1. Clearly state the file path
 2. Indicate if it's a new file or modification
-3. Provide the complete, working code
-4. Explain key implementation decisions if relevant
+3. Explain key implementation decisions if relevant
+
+Do not paste code into your report: the session that delegated to you reads the files only when it needs to.
 
 After implementing all changes:
 
