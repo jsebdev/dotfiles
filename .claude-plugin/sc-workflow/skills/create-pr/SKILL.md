@@ -5,29 +5,25 @@ description: Open a pull request, and keep every pull request at 40 changed file
 
 # Create PR
 
-**A pull request changes 40 files or fewer.** A change that will cross 40 is stopped before it is
-written, and the user is shown a split into several PRs. A reviewer cannot hold 200 files in their
-head, so a big PR gets skimmed and approved instead of reviewed, and anything that goes wrong in it
-is harder to revert.
+**A pull request targets 40 changed files or fewer.** The split into PRs happens when the change is
+planned, and the plan decides it. A reviewer cannot hold 200 files in their head, so a big PR gets
+skimmed and approved instead of reviewed, and anything that goes wrong in it is harder to revert.
 
-## 1. Estimate the size before writing code
+## 1. Estimate the size when planning
 
-Run this check when a change is being planned, not when its PR is opened. Once the files exist, the
-only option left is to split code that was never designed to be split.
-
-Count the files the change will touch. A rename is the usual cause of a big change, because one
-symbol reaches every caller, test and doc: `grep -rlw <symbol> .` counts them before anything is
-edited. Add the files the new logic, the tests and the docs need.
+Count the files the change will touch before any code is written. Once the files exist, the only
+option left is to split code that was never designed to be split. A rename is the usual cause of a
+big change, because one symbol reaches every caller, test and doc: `grep -rlw <symbol> .` counts
+them before anything is edited. Add the files the new logic, the tests and the docs need.
 
 - Bad: renaming a model, its foreign keys, its endpoint and the frontend API layer in the same PR
   as the new behaviour. The renames alone touch 150 files and hide the 30 that matter.
 - Good: PR 1 does only the renames. PR 2, based on PR 1, adds the behaviour in 30 files the
   reviewer reads closely.
 
-## 2. Over 40: stop and propose a split
+## 2. Over 40: plan one PR per kind of change
 
-Do not start writing. Tell the user the estimated count and propose one PR per kind of change, in
-this order, with the files each one holds:
+Plan the split, in this order, with the files each PR holds:
 
 1. **Renames and moves.** No behaviour changes, so the reviewer only checks that names line up.
 2. **Formatting and lint fixes.** No behaviour changes.
@@ -38,14 +34,13 @@ Each PR must pass CI and be safe to merge on its own. A PR that needs the previo
 against that one's branch, so its diff shows only its own files. When one kind of change is still
 over 40 files by itself, split it by area (backend and frontend, or one module at a time).
 
-The user decides. When they choose to keep one PR anyway, say once that it is over the limit and
-continue.
+A **mechanical** PR (renames, moves, formatting) is exempt from the target: it stays one PR however
+many files it touches, because the reviewer checks one rule, not each file.
 
-## 3. Before opening: count again
+## 3. Opening a PR never re-splits
 
-`git diff --name-only <base>...HEAD` plus the files about to be committed. Over 40, stop, show the
-count and a proposed split built from the files in that diff, and wait for the user's answer before
-pushing.
+The planned split stands. When a PR ends up over 40 files, open it anyway and report the count. Do
+not stop, do not propose a new split, do not ask. Only planning splits work.
 
 ## 4. Commit, push, open
 

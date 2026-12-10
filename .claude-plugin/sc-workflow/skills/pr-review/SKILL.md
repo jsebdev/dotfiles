@@ -39,7 +39,7 @@ of these apply:
 - A path scope narrows which changed files are reviewed. A focus scope narrows which checklist
   sections are applied. They combine, so "the API changes, security only" reviews the files under
   the API path for security alone.
-- Resolving and reading the ticket is never skipped, whatever the scope. The ticket is what tells you
+- Resolving and reading the ticket is never skipped, whatever the scope, unless a plan path stands in for it. The ticket is what tells you
   whether the code in scope implements the agreed behavior.
 - The ticket context checks still run under a path scope, but assess only the acceptance criteria the
   files in scope are responsible for, and say which criteria you did not assess.
@@ -73,6 +73,8 @@ Good  (no finding: the spec is only an input, and the code is what gets reviewed
    - Otherwise resolve the PR for the current branch with `gh pr view --json number,title,baseRefName`.
    - If no PR is found, ask the user for the PR number and stop.
 2. **Resolve and read the ticket, before reading a single line of the diff.**
+   - When the prompt gives a plan path, skip this step: take the ticket, its acceptance criteria and
+     the decisions from the plan file, and fetch nothing from the ticket tracker or the design tool.
    - A ticket key the user gave wins. Otherwise extract it from the branch name, the PR title,
      the PR body, or the commits on the branch: `gh pr view <number> --json title,body,headRefName`
      and `git log --oneline <base>..HEAD`.
