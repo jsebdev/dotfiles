@@ -1,7 +1,4 @@
 {
-  "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
-  },
   "model": "claude-opus-5-5",
   "hooks": {
     "Notification": [
@@ -27,21 +24,11 @@
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "node ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud/omc-hud.mjs"
-  },
   "enabledPlugins": {
     "slack@claude-plugins-official": true,
     "sc-workflow@jsebdev": true
   },
   "extraKnownMarketplaces": {
-    "omc": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/Yeachan-Heo/oh-my-claudecode.git"
-      }
-    },
     "claude-plugins-official": {
       "source": {
         "source": "github",
