@@ -27,14 +27,6 @@ Start one `sc-workflow:pr-orchestrator` per PR, giving it the path of the PR's p
 
 Each PR orchestrator returns at most 15 lines. When one returns a question instead, ask the developer with `AskUserQuestion` and resume it with the answer through `SendMessage`.
 
-## 3. Rules the PR orchestrators follow
-
-- A `logic` PR runs a review loop. Round 1 reviews the whole PR, later rounds review only the delta since the previous round. The loop stops when "Fix now" reaches 0, after 5 rounds, or when the count stops dropping between two rounds. Early stops go to the developer.
-- A `mechanical` PR has no loop: one review checks that the diff holds only the mechanical change.
-- Writers run only the tests for the files they touch, in the stack they touch. CI runs the full suites.
-- Only the planner reads the ticket. Only the planner and the writers read the design. Reviewers read neither.
-- Never push to `main`, `master` or `staging`.
-
-## 4. Hand back
+## 3. Hand back
 
 When every PR orchestrator has returned, list for the developer each PR's URL, review rounds, CI status and the items left for them, from the returns. Wait for their approval before any merge.
