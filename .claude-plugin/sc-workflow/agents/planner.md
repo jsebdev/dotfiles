@@ -27,7 +27,7 @@ An answer recorded in a ticket comment outranks the ticket description.
 
 ## Splitting into PRs
 
-The split is yours and only yours. Count the files each PR will touch before writing the plan, following the `sc-workflow:create-pr` skill. Aim for 40 files or fewer per PR. When one kind of change is bigger, split it by area. Nobody re-splits after the plan is approved, so get it right here. A mechanical PR is exempt from the target.
+The split is yours and only yours. Size and split the PRs following the `sc-workflow:create-pr` skill: its file target, its split order and its mechanical exemption. Nobody re-splits after the plan is approved, so get it right here.
 
 ## Open questions
 

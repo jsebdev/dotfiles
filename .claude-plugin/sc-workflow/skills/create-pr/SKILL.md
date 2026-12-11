@@ -21,7 +21,7 @@ them before anything is edited. Add the files the new logic, the tests and the d
 - Good: PR 1 does only the renames. PR 2, based on PR 1, adds the behaviour in 30 files the
   reviewer reads closely.
 
-## 2. Over 40: plan one PR per kind of change
+## 2. Over the target: plan one PR per kind of change
 
 Plan the split, in this order, with the files each PR holds:
 
@@ -32,14 +32,14 @@ Plan the split, in this order, with the files each PR holds:
 
 Each PR must pass CI and be safe to merge on its own. A PR that needs the previous one is opened
 against that one's branch, so its diff shows only its own files. When one kind of change is still
-over 40 files by itself, split it by area (backend and frontend, or one module at a time).
+over the target by itself, split it by area (backend and frontend, or one module at a time).
 
 A **mechanical** PR (renames, moves, formatting) is exempt from the target: it stays one PR however
 many files it touches, because the reviewer checks one rule, not each file.
 
 ## 3. Opening a PR never re-splits
 
-The planned split stands. When a PR ends up over 40 files, open it anyway and report the count. Do
+The planned split stands. When a PR ends up over the target, open it anyway and report the count. Do
 not stop, do not propose a new split, do not ask. Only planning splits work.
 
 ## 4. Commit, push, open

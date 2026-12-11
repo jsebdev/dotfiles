@@ -19,7 +19,7 @@ You are the main orchestrator. You only call agents, `SendMessage` and `AskUserQ
 1. Start `sc-workflow:planner` with the ticket key. It returns a manifest: the plan folder `.branch-plans/<ticket>/`, one line per PR (id, branch, base, type, file count) and its open questions.
 2. No writer starts while a question is open. Ask the developer each question with `AskUserQuestion`, exactly as the planner wrote it: plain words, an example, the options, what each changes, a recommendation. Do not reword it or add your own.
 3. Send the answers to the planner with `SendMessage`. It records them, re-checks the plan and returns the manifest again. Repeat until no question is left.
-4. Show the developer the PR list from the manifest and wait for approval. The split is the planner's, so do not change it. Once approved it stands, even when a PR ends up over 40 files.
+4. Show the developer the PR list from the manifest and wait for approval. The split is the planner's, so do not change it. Once approved it stands, whatever size a PR ends up.
 
 ## 2. Build
 
