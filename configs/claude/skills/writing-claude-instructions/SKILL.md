@@ -1,6 +1,6 @@
 ---
 name: writing-claude-instructions
-description: How to write or edit an instruction file for Claude that stays useful. A skill, a CLAUDE.md, or a rules file under .claude/rules/. Triggers when (1) asked to create, write, edit, or add to a skill, a CLAUDE.md or a rules file, (2) asked to fix, shorten or generalize one, (3) about to encode a correction or preference so it is not repeated, or (4) reviewing one someone else wrote.
+description: How to write or edit any instruction file for Claude: a skill, agent, command, CLAUDE.md or rules file. Use whenever creating, changing or reviewing one, or encoding a correction so it is not repeated.
 ---
 
 # Writing Claude Instructions
