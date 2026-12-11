@@ -20,7 +20,6 @@ Write them under `.branch-plans/<ticket>/`. You write nothing else.
 - the base branch and the PR type, `mechanical` (renames, moves, formatting) or `logic`
 - the files it touches and what changes in each
 - the focused test commands, for the files it touches and only the stack it touches, with quiet reporters
-- the repo-wide lint and format commands
 - the design node ids it needs
 - what it may assume about the PRs before it
 
