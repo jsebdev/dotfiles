@@ -11,3 +11,4 @@ telemetry/
 history.jsonl
 policy-limits.json
 remote-settings.json
+rm-guard/
