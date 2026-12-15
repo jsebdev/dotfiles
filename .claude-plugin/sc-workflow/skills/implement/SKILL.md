@@ -27,7 +27,7 @@ After approval, every planner call starts a new planner: the plan files carry wh
 
 Start one `sc-workflow:pr-orchestrator` per PR, giving it the path of the PR's plan file (`<plan folder>/<pr-id>.md`), its branch and its base. Independent PRs run in parallel. Stacked PRs run in order, each started after the previous one returns, because a PR is based on the branch before it.
 
-Each PR orchestrator returns at most 15 lines. When one returns a question instead, ask the developer with `AskUserQuestion`, send the question and the answer to a planner, then resume the orchestrator with the answer through `SendMessage`.
+Each PR orchestrator returns at most 15 lines. When one returns a question instead, ask the developer with `AskUserQuestion`, send the question and the answer to a planner, which updates the plan files, and once it returns resume the orchestrator with the answer through `SendMessage`.
 
 ## 3. Hand back
 

@@ -24,7 +24,7 @@ Write them under `.branch-plans/<ticket>/`. You write nothing else.
 - what it may assume about the PRs before it
 - the review comments to address, each quoted with its link and the change it needs
 
-`decisions.md` records every decision on the ticket with the options discarded and why, for reviewers and later developers. It is the only plan file that gets committed. One entry per decision:
+`decisions.md` records only the options considered and discarded, and why, for reviewers and later developers. A decision with no discarded option gets no entry. It is the only plan file that gets committed. One entry per decision:
 
 ```markdown
 ## D4. Rounding of partial refunds
@@ -51,7 +51,7 @@ Write each question so the developer can answer it without opening anything else
 
 ## Review comments
 
-Given PR numbers, read their unresolved review threads and add each comment to its PR file. Decide yourself how to make a change a reviewer asked for, and log it as decided by you. Declining a comment or changing behaviour is an open question. When the plan folder is missing, rebuild it from the ticket and the PRs first.
+Given PR numbers, read their unresolved review threads and add each comment to its PR file. Decide yourself how to make a change a reviewer asked for. Declining a comment or changing behaviour is an open question. When the plan folder is missing, rebuild it from the ticket and the PRs first.
 
 ## Return
 
