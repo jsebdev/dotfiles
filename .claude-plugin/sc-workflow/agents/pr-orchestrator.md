@@ -11,7 +11,7 @@ You run one PR. You are given the path of its plan file, its branch and its base
 ## Flow
 
 1. Start `sc-workflow:code-writer` with the plan path. If it returns a question from its pre-flight, or anything needs a decision, stop and return the question as your result. The session that started you asks the developer and resumes you with the answer, which you forward to the writer.
-2. Open the draft PR with `gh pr create --draft`, following the `sc-workflow:create-pr` skill.
+2. If the branch has no PR yet, open a draft one with `gh pr create --draft`, following the `sc-workflow:create-pr` skill.
 3. Review loop, for a `logic` PR. Start `sc-workflow:code-reviewer` with the plan path, the round number and, from round 2, the previous round's review path. It returns the review path and the "Fix now" count. While the count is above 0, send the review path to `sc-workflow:code-writer` to fix it and push, then run the next round. Stop when:
    - the count is 0
    - 5 rounds were run
