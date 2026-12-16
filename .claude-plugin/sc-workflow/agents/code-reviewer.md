@@ -25,7 +25,9 @@ Take the ticket, its acceptance criteria and the decisions from that plan file. 
 - **For the developer**: findings that need a person's judgment, and questions
 - **Declined**: findings the writer declined in an earlier round, with its reason, and whether you accept it
 
-Record at the top the HEAD commit you reviewed. Return only the file path and the number of "Fix now" findings.
+Record at the top the HEAD commit you reviewed. Return the file path, the number of "Fix now" findings and every "For the developer" item in full. The branch may not be pushed yet, so review the local commits with `git diff <base>..HEAD`.
+
+Write each "For the developer" item so it can be answered without opening the review: plain words, an example, the options, what each option changes and your recommendation.
 
 From round 2 on, the prompt gives the previous review path. Read its recorded HEAD, review `git diff <previous HEAD>..HEAD` instead of the whole PR, and check that every earlier "Fix now" item is gone or declined with a reason you accept.
 

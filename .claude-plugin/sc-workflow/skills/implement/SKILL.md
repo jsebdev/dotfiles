@@ -32,6 +32,8 @@ Start one `sc-workflow:pr-orchestrator` per PR, giving it the path of the PR's p
 
 Each PR orchestrator returns at most 15 lines. When one returns a question instead, ask the developer with `AskUserQuestion`, send the question and the answer to a planner, which updates the plan files, and once it returns resume the orchestrator with the answer through `SendMessage`.
 
+The question can come from the writer's pre-flight or from the reviewer's "For the developer" items, in any review round. An orchestrator pushes its branch and opens its PR only after the review is clean and every such question is answered, so a PR on GitHub never has an open question. Ask each question exactly as the orchestrator returned it.
+
 ## 3. Hand back
 
-When every PR orchestrator has returned, list for the developer each PR's URL, review rounds, CI status and the items left for them, from the returns. Wait for their approval before any merge.
+When every PR orchestrator has returned, list for the developer each PR's URL, review rounds and CI status, from the returns. Wait for their approval before any merge.
