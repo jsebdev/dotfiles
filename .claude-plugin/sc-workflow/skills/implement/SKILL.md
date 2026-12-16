@@ -16,14 +16,15 @@ You are the main orchestrator. You only call agents, `SendMessage` and `AskUserQ
 
 ## 1. Plan
 
-1. Start `sc-workflow:planner` with the ticket key or the PR numbers. It returns a manifest: the plan folder `specs/<ticket>/`, one line per PR (id, branch, base, type, file count) and its open questions.
+1. Start `sc-workflow:planner` with the ticket key or the PR numbers. It returns a manifest: the plan folder `.branch-plans/<ticket>/`, one line per PR (id, branch, base, type, file count) and its open questions.
 2. No writer starts while a question is open. Ask the developer each question with `AskUserQuestion`, exactly as the planner wrote it: plain words, an example, the options, what each changes, a recommendation. Do not reword it or add your own.
 3. Send every decision the developer takes to the planner with `SendMessage`, naming the option chosen and each option discarded: their answers to its questions, and any other choice they make. It updates the `decisions.md`, re-checks the plan and returns the manifest again. Repeat until no question is left. Ask for approval of the PR list only after the planner has recorded the latest decision.
    - Bad: the developer asks why the planner chose A over B, hears the answer and says "keep A". Nothing is sent, so `decisions.md` never records that B was discarded.
    - Good: send "Developer keeps A. B is discarded because <their reason>" and wait for the planner's manifest.
 4. Show the developer the PR list from the manifest and wait for approval. The split is the planner's, so do not change it. Once approved it stands, whatever size a PR ends up.
+5. Send the approval to the planner. It commits `decisions.md` on the first branch. Start the build once it returns.
 
-After approval, every planner call starts a new planner: the plan files carry what it needs.
+After that, every planner call starts a new planner: the plan files carry what it needs.
 
 ## 2. Build
 
@@ -33,4 +34,4 @@ Each PR orchestrator returns at most 15 lines. When one returns a question inste
 
 ## 3. Hand back
 
-When every PR orchestrator has returned, have a planner commit `decisions.md` on the branch of the earliest PR of this run. Then list for the developer each PR's URL, review rounds, CI status and the items left for them, from the returns. Wait for their approval before any merge.
+When every PR orchestrator has returned, list for the developer each PR's URL, review rounds, CI status and the items left for them, from the returns. Wait for their approval before any merge.
