@@ -49,10 +49,10 @@ commit message, the branch name and the PR body. This skill only adds the size r
 
 - Stage files by path, `git add <path> <path>`. Never `.`, `-A`, `-u` or `commit -a`. Leave out
   files that are not part of this change and list them in the report.
-- Never push to `main`, `master` or `staging`. Before every push, rebase the branch onto the
-  latest base, `git fetch origin` then `git rebase origin/<base>`, and resolve the conflicts. A
+- Never push to `main`, `master` or `staging`. Before every push, merge the latest base into the
+  branch, `git fetch origin` then `git merge origin/<base>`, and resolve the conflicts. A
   conflict that needs a choice between behaviours is a question for the developer. Push with
-  `git push -u origin <branch> --force-with-lease`, never `--force`.
+  `git push -u origin <branch>`
 - Base the PR on the repo's default branch, or on the previous PR's branch for a stacked split.
 - Write a short body: what changed and why in two to four sentences, then how to test it. Write it
   to a temporary file and run `gh pr create --base <base> --title "<title>" --body-file <file>`.
