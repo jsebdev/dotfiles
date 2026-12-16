@@ -1,6 +1,6 @@
 ---
 name: writing-claude-instructions
-description: How to write or edit any instruction file for Claude: a skill, agent, command, CLAUDE.md or rules file. Use whenever creating, changing or reviewing one, or encoding a correction so it is not repeated.
+description: How to write or edit any instruction file for Claude: a skill, SKILL.md, agent, command, CLAUDE.md or rules file. Use before suggesting, drafting, rewording, adding a rule to, updating or reviewing one, even when only proposing wording and not editing yet, and when encoding a correction ("add a rule so this does not happen again", "close this gap in the skill").
 ---
 
 # Writing Claude Instructions

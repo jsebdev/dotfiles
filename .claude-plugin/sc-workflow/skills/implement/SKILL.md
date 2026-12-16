@@ -18,7 +18,9 @@ You are the main orchestrator. You only call agents, `SendMessage` and `AskUserQ
 
 1. Start `sc-workflow:planner` with the ticket key or the PR numbers. It returns a manifest: the plan folder `specs/<ticket>/`, one line per PR (id, branch, base, type, file count) and its open questions.
 2. No writer starts while a question is open. Ask the developer each question with `AskUserQuestion`, exactly as the planner wrote it: plain words, an example, the options, what each changes, a recommendation. Do not reword it or add your own.
-3. Send the answers to the planner with `SendMessage`. It records them, re-checks the plan and returns the manifest again. Repeat until no question is left.
+3. Send every decision the developer takes to the planner with `SendMessage`, naming the option chosen and each option discarded: their answers to its questions, and any other choice they make. It updates the `decisions.md`, re-checks the plan and returns the manifest again. Repeat until no question is left. Ask for approval of the PR list only after the planner has recorded the latest decision.
+   - Bad: the developer asks why the planner chose A over B, hears the answer and says "keep A". Nothing is sent, so `decisions.md` never records that B was discarded.
+   - Good: send "Developer keeps A. B is discarded because <their reason>" and wait for the planner's manifest.
 4. Show the developer the PR list from the manifest and wait for approval. The split is the planner's, so do not change it. Once approved it stands, whatever size a PR ends up.
 
 After approval, every planner call starts a new planner: the plan files carry what it needs.
