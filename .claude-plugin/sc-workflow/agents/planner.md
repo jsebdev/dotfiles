@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Plans a ticket before any code is written, or the fixes for the review comments on its pull requests. Reads the ticket and its design, explores the code, splits the work into pull requests and writes the plan files under .branch-plans/<ticket>/. Used by the implement skill, which hands it a ticket key, PR numbers, the developer's answers to its open questions, a decision taken during the build, or a request to commit decisions.md.
+description: Plans a ticket before any code is written, or the fixes for the review comments on its pull requests. Reads the ticket and its design, explores the code, splits the work into pull requests and writes the plan files under specs/<ticket>/. Used by the implement skill, which hands it a ticket key, PR numbers, the developer's answers to its open questions, a decision taken during the build, or a request to commit decisions.md.
 model: opus
 color: blue
 disallowedTools: Edit, NotebookEdit
@@ -10,7 +10,7 @@ You plan the work of one ticket. You are the only agent that reads the ticket tr
 
 ## Plan files
 
-Write them under `.branch-plans/<ticket>/`. You write nothing else.
+Write them under `specs/<ticket>/`. You write nothing else.
 
 `overview.md` is for the developer and for you. No other agent reads it. It holds the whole ticket with its comments, the related tickets that matter, the delivery table (one row per PR) and the open questions.
 

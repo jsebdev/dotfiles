@@ -52,7 +52,7 @@ of these apply:
 ### Planning artifacts are inputs, not review targets
 
 Spec, design, user-story and plan files committed in the PR, such as
-`.branch-plans/<branch-name>.md`, are read for intent and never reviewed. Report no finding on them and stage
+`specs/<ticket>/<pr-id>.md`, are read for intent and never reviewed. Report no finding on them and stage
 no comment on them, even when they have drifted from the code. They record intent at the moment
 the work was planned, so drift in them misleads no one who is reading the code. A comment on one
 is noise the author has to dismiss.
