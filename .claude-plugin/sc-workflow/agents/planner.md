@@ -27,6 +27,7 @@ Write them under `.branch-plans/<ticket>/`, except `decisions.md`. You write not
 - the base branch and the PR type, `mechanical` (renames, moves, formatting) or `logic`
 - the files it touches and what changes in each
 - the focused test commands, for the files it touches and only the stack it touches, with quiet reporters
+- the full test suite command for each stack it touches, with a quiet reporter
 - the design node ids it needs
 - what it may assume about the PRs before it
 - the review comments to address, each quoted with its link and the change it needs

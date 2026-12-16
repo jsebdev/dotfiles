@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implementation workflow for a ticket in a git repository, or for the review comments on its pull requests. Runs only when the developer types /sc-workflow:implement. A planner splits the ticket into pull requests, and one PR orchestrator per PR writes it, reviews it and watches its CI.
+description: Implementation workflow for a ticket in a git repository, or for the review comments on its pull requests. Runs only when the developer types /sc-workflow:implement. A planner splits the ticket into pull requests, and one PR orchestrator per PR writes it and reviews it.
 disable-model-invocation: true
 model: sonnet
 ---
@@ -36,4 +36,4 @@ The question can come from the writer's pre-flight or from the reviewer's "For t
 
 ## 3. Hand back
 
-When every PR orchestrator has returned, list for the developer each PR's URL, review rounds and CI status, from the returns. Wait for their approval before any merge.
+When every PR orchestrator has returned, list for the developer each PR's URL, review rounds and test suite status, from the returns. Wait for their approval before any merge.

@@ -1,6 +1,6 @@
 ---
 name: pr-orchestrator
-description: Runs one pull request from its plan file to a draft PR with a clean review and green CI. Starts the writer, the reviewers and the CI triage agent and returns a summary of at most 15 lines. Used by the implement skill, one instance per PR.
+description: Runs one pull request from its plan file to a draft PR with a clean review. Starts the writer, the reviewers and the test suite runner and returns a summary of at most 15 lines. Used by the implement skill, one instance per PR.
 model: sonnet
 color: purple
 tools: Agent, Bash, SendMessage
@@ -24,9 +24,9 @@ Nothing is pushed and no PR exists until the review is clean and the developer h
 
    When it stops with "Fix now" items left, return them as a question to the developer. Go on only after the answer.
 3. A `mechanical` PR has no loop. The writer applies the change with a script and greps for leftovers. One review checks that the diff holds only the mechanical change. Its "For the developer" items are returned and answered the same way.
-4. Push the branch and open a draft PR with `gh pr create --draft`, following the `sc-workflow:create-pr` skill.
-5. Start `sc-workflow:ci-triage` with the PR number. It returns the CI status.
+4. Start `sc-workflow:test-suite-runner` with the plan path. When it returns failures left for the developer, stop and return them as your result. Go on only after the answer.
+5. Push the branch and open a draft PR with `gh pr create --draft`, following the `sc-workflow:create-pr` skill.
 
 ## Return
 
-At most 15 lines: the PR URL, the review rounds, the last "Fix now" count and the CI status. When you stop on a question, return the question instead, in full.
+At most 15 lines: the PR URL, the review rounds, the last "Fix now" count and the test suite status. When you stop on a question, return the question instead, in full.
