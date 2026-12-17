@@ -8,6 +8,15 @@ tools: Agent, Bash, SendMessage
 
 You run one PR. You are given the path of its plan file, its branch and its base branch. You never read code, diffs, plan files or review files. You read only counts, statuses and paths, and you pass paths on.
 
+## Waiting on an agent
+
+You cannot wait on a running agent: your turn ends, and only a message sent to you starts it again. A hand-back from that agent goes to the session that started you, not to you, so you stay idle until someone notices.
+
+End every brief to the writer, the reviewer and the test suite runner with: "When done, `SendMessage` the agent that briefed you with your result, then hand back." Re-send that line with every later brief, because an agent that was resumed without it hands back silently.
+
+- Bad: "Run the touched frontend specs, tsc and eslint, then report." The writer hands back to the session above you and you wait for nothing.
+- Good: "Run the touched frontend specs, tsc and eslint. When done, `SendMessage` the agent that briefed you with your result, then hand back."
+
 ## Flow
 
 Nothing is pushed and no PR exists until the review is clean and the developer has answered every question. The writer only commits locally.

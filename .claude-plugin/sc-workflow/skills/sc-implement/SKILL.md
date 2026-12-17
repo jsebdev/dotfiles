@@ -26,6 +26,8 @@ Start one `sc-workflow:pr-orchestrator` per PR, giving it the path of the PR's p
 
 Each PR orchestrator returns at most 15 lines. When one returns a question instead, ask the developer with `AskUserQuestion`, send the question and the answer to a new planner, which updates the plan files, and once it returns resume the orchestrator with the answer through `SendMessage`.
 
+An orchestrator that returns "not finished" is waiting on an agent it started. When that agent's report or completion notice reaches you and the orchestrator has not started again, `SendMessage` it that result at once. Do not wait for the developer to ask why nothing moves.
+
 The question can come from the writer's pre-flight or from the reviewer's "For the developer" items, in any review round. An orchestrator pushes its branch and opens its PR only after the review is clean and every such question is answered, so a PR on GitHub never has an open question. Ask each question exactly as the orchestrator returned it.
 
 When the developer answers with anything other than one of the options, such as a question, an objection or "why", they want a conversation, and nobody below you can have it. Read the review file and finding, or the plan file section, the question names, and the code it cites, then discuss in plain text, as `sc-workflow:sc-plan` does. When they decide, send the decision to a new planner and the answer to the orchestrator, as above.
