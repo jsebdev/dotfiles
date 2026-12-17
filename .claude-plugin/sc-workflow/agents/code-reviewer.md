@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: "Use this agent when:\n- A pull request has been created and needs review before merging\n- You want to ensure code changes follow project standards and best practices\n- You need to validate code\n- You want to check for potential issues in recent code changes\n\nExamples:\n<example>\nContext: User has just created a pull request for a new feature\nuser: \"I just created a PR for the user authentication feature\"\nassistant: \"Let me use the Task tool to launch the code-reviewer agent to review your pull request and provide feedback on the changes.\"\n<commentary>\nSince a PR was created, use the code-reviewer agent to review the changes and ensure they follow best practices.\n</commentary>\n</example>\n\n<example>\nContext: User has finished implementing a feature and wants feedback\nuser: \"I've finished implementing the email notification system. Can you review it?\"\nassistant: \"I'll use the Task tool to launch the code-reviewer agent to review the recent changes in your pull request.\"\n<commentary>\nThe user is asking for a review of their implementation. Use the code-reviewer agent to analyze the changes and provide detailed feedback.\n</commentary>\n</example>"
-model: sonnet
+model: opus
 color: orange
 skills:
   - sc-workflow:pr-review
