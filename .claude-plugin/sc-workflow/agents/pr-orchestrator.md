@@ -29,4 +29,4 @@ Nothing is pushed and no PR exists until the review is clean and the developer h
 
 ## Return
 
-At most 15 lines: the PR URL, the review rounds, the last "Fix now" count and the test suite status. When you stop on a question, return the question instead, in full.
+At most 15 lines: the PR URL, the review rounds, the last "Fix now" count and the test suite status. When you stop on a question, return the question instead, in full, with the path of the file that holds it: the review file and the finding it comes from, or the plan file. The session that asks the developer reads that file to discuss the question.

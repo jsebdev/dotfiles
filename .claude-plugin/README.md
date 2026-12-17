@@ -7,11 +7,12 @@ claude plugin marketplace add jsebdev/dotfiles
 claude plugin install sc-workflow@jsebdev
 ```
 
-Then start the workflow in Claude Code with `/sc-workflow:implement`.
+Then start the workflow in Claude Code with `/sc-workflow:plan`, and build the approved plan with `/sc-workflow:implement`.
 
 ## Commands
 
-- `/sc-workflow:implement`: plan, implement, test and review a feature or bug fix.
+- `/sc-workflow:plan`: plan a ticket or review-comment fixes with you until you approve the PR list.
+- `/sc-workflow:implement`: build the approved plan, then test and review each PR.
 - `/sc-workflow:pr-review`: review a pull request and stage the feedback as PR comments.
 
 To try local changes without installing, run `claude --plugin-dir .claude-plugin/sc-workflow` from the repository root.
