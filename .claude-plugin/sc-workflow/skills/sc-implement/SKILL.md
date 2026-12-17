@@ -1,6 +1,6 @@
 ---
-name: implement
-description: Builds the plan approved with /sc-workflow:plan, for a ticket or for the review comments on its pull requests. Runs only when the developer types /sc-workflow:implement. One PR orchestrator per PR writes it and reviews it.
+name: sc-implement
+description: Builds the plan approved with /sc-workflow:sc-plan, for a ticket or for the review comments on its pull requests. Runs only when the developer types /sc-workflow:sc-implement. One PR orchestrator per PR writes it and reviews it.
 disable-model-invocation: true
 model: sonnet
 ---
@@ -16,9 +16,9 @@ You are the main orchestrator. You only call agents, `SendMessage` and `AskUserQ
 
 ## 1. Load the plan
 
-Start `sc-workflow:planner` with the ticket key or the PR numbers. It returns a manifest: the plan folder `.branch-plans/<ticket>/`, one line per PR (id, branch, base, type, file count) and its open questions.
+Start `sc-workflow:sc-planner` with the ticket key or the PR numbers. It returns a manifest: the plan folder `.branch-plans/<ticket>/`, one line per PR (id, branch, base, type, file count) and its open questions.
 
-When it says the plan is missing or not approved, or returns an open question, stop and tell the developer to finish it with `/sc-workflow:plan`. Do not ask the questions yourself.
+When it says the plan is missing or not approved, or returns an open question, stop and tell the developer to finish it with `/sc-workflow:sc-plan`. Do not ask the questions yourself.
 
 ## 2. Build
 
@@ -28,7 +28,7 @@ Each PR orchestrator returns at most 15 lines. When one returns a question inste
 
 The question can come from the writer's pre-flight or from the reviewer's "For the developer" items, in any review round. An orchestrator pushes its branch and opens its PR only after the review is clean and every such question is answered, so a PR on GitHub never has an open question. Ask each question exactly as the orchestrator returned it.
 
-When the developer answers with anything other than one of the options, such as a question, an objection or "why", they want a conversation, and nobody below you can have it. Read the review file and finding, or the plan file section, the question names, and the code it cites, then discuss in plain text, as `sc-workflow:plan` does. When they decide, send the decision to a new planner and the answer to the orchestrator, as above.
+When the developer answers with anything other than one of the options, such as a question, an objection or "why", they want a conversation, and nobody below you can have it. Read the review file and finding, or the plan file section, the question names, and the code it cites, then discuss in plain text, as `sc-workflow:sc-plan` does. When they decide, send the decision to a new planner and the answer to the orchestrator, as above.
 
 - Bad: the developer replies "why is this a developer item?". You forward the words to the orchestrator, which cannot explain it.
 - Good: you read the finding in the review file, explain it to the developer, and send their decision once they take it.

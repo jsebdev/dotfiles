@@ -1,6 +1,6 @@
 ---
 name: pr-orchestrator
-description: Runs one pull request from its plan file to a draft PR with a clean review. Starts the writer, the reviewers and the test suite runner and returns a summary of at most 15 lines. Used by the implement skill, one instance per PR.
+description: Runs one pull request from its plan file to a draft PR with a clean review. Starts the writer, the reviewers and the test suite runner and returns a summary of at most 15 lines. Used by the sc-implement skill, one instance per PR.
 model: sonnet
 color: purple
 tools: Agent, Bash, SendMessage

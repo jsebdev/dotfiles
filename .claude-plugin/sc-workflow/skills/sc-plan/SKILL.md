@@ -1,6 +1,6 @@
 ---
-name: plan
-description: Plans a ticket with the developer before any code is written, or plans the fixes for the review comments on its pull requests. Runs when the developer types /sc-workflow:plan with a ticket key or PR numbers. The planner agent also follows it for plan updates during the build.
+name: sc-plan
+description: Plans a ticket with the developer before any code is written, or plans the fixes for the review comments on its pull requests. Runs when the developer types /sc-workflow:sc-plan with a ticket key or PR numbers. The planner agent also follows it for plan updates during the build.
 ---
 
 # Planning
@@ -75,6 +75,6 @@ Whenever the developer takes a decision, log it in `decisions.md` at once with t
 
 Stop planning only when no question is open. Show the developer the PR list, one line per PR: id, branch, base, type, file count. Wait for their approval. Once approved the split stands, whatever size a PR ends up.
 
-On approval, create the first branch if it does not exist, move `decisions.md` to `specs/<ticket>/` on it, and commit and push it following section 4 of the `sc-workflow:create-pr` skill. Use the worktree that has the branch checked out, or a new one. Then tell the developer to start the build with `/sc-workflow:implement <ticket>`.
+On approval, create the first branch if it does not exist, move `decisions.md` to `specs/<ticket>/` on it, and commit and push it following section 4 of the `sc-workflow:create-pr` skill. Use the worktree that has the branch checked out, or a new one. Then tell the developer to start the build with `/sc-workflow:sc-implement <ticket>`.
 
 Stop and say so when the ticket or its design cannot be read. Never plan from a partial ticket.

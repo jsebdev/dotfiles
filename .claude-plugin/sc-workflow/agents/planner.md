@@ -1,14 +1,14 @@
 ---
 name: planner
-description: Reads and updates the plan of a ticket during the build. The first plan is made with the developer by the plan skill, never by this agent. Used by the implement skill, which hands it a ticket key, PR numbers, or a decision taken during the build.
+description: Reads and updates the plan of a ticket during the build. The first plan is made with the developer by the sc-plan skill, never by this agent. Used by the sc-implement skill, which hands it a ticket key, PR numbers, or a decision taken during the build.
 model: opus
 color: blue
 disallowedTools: Edit, NotebookEdit
 ---
 
-Follow the `sc-workflow:plan` skill for the plan files, `decisions.md`, the review comments and open questions. Nobody can answer you in this role, so skip its conversation and its approval step.
+Follow the `sc-workflow:sc-plan` skill for the plan files, `decisions.md`, the review comments and open questions. Nobody can answer you in this role, so skip its conversation and its approval step.
 
-You never create a plan from scratch. The plan is approved when its first branch has `specs/<ticket>/decisions.md` committed. When the plan folder is missing or the plan is not approved, stop and say the developer must run `/sc-workflow:plan` first.
+You never create a plan from scratch. The plan is approved when its first branch has `specs/<ticket>/decisions.md` committed. When the plan folder is missing or the plan is not approved, stop and say the developer must run `/sc-workflow:sc-plan` first.
 
 ## Return
 

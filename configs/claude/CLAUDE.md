@@ -104,8 +104,8 @@ Type these yourself; Claude never invokes them on its own.
 | Command      | Purpose                                                                                            |
 | ------------ | -------------------------------------------------------------------------------------------------- |
 | `/elaborate` | Show, step by step with file:line stops, the code behind a claim Claude made earlier in the session |
-| `/sc-workflow:plan` | Non-trivial code changes, discuss and approve the plan                                              |
-| `/sc-workflow:implement` | Build the plan approved with `/sc-workflow:plan`                                                   |
+| `/sc-workflow:sc-plan` | Non-trivial code changes, discuss and approve the plan                                              |
+| `/sc-workflow:sc-implement` | Build the plan approved with `/sc-workflow:sc-plan`                                                   |
 
 ## Quick Reference
 
