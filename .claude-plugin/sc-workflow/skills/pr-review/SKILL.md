@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request against its base branch and return severity-grouped, actionable feedback following the project's conventions. Use when the user invokes /sc-workflow:pr-review, asks for a PR review, asks for feedback on changes they just finished, or asks to review only part of a PR such as certain files, directories, or concerns. Covers ticket resolution, target resolution, scoping the review, the review checklist, the output format, and staging the feedback as comments on the PR.
+description: Review a pull request against its base branch and return severity-grouped, actionable feedback following the project's conventions. Use when the user invokes /sc-workflow:pr-review, asks for a PR review, asks for feedback on changes they just finished, or asks to review only part of a PR such as certain files, directories, or concerns. Covers ticket resolution, target resolution, scoping the review, the review checklist, the explanation file, the output format, and staging the feedback as comments on the PR.
 ---
 
 # PR Review
@@ -129,13 +129,17 @@ Good  (no finding: the spec is only an input, and the code is what gets reviewed
    in the files themselves when the diff alone is not enough to judge a change. Test files are
    reviewed in their own right, one test at a time. Reading them only to see what they cover is not
    a review of them.
-8. **Compile the feedback** in the order the Output Format gives, written to
+8. **Write the explanation file** with the `sc-workflow:explain-solution` skill, covering the PR, or
+   the whole stack when the PRs extend each other, named `ignored/<ticket key>-<what it explains>.md`.
+   It is the only place the review explains how the solution is built: the session review never
+   does, it only gives the file's path. Decisions and findings stay out of it.
+9. **Compile the feedback** in the order the Output Format gives, written to
    `<scratchpad>/review-<pr>.md`. That file is the single source the review is published from. It
    holds the full Auto-staged list.
-9. **Publish the review exactly once**, as a single message carrying every section, with the
+10. **Publish the review exactly once**, as a single message carrying every section, with the
    Auto-staged section reduced to its count line. Never relay a partial review: when findings
    arrive in pieces, accumulate them silently and publish when complete.
-10. **Stage the findings on the PR**, following the `sc-workflow:pr-comments` skill for how each comment is
+11. **Stage the findings on the PR**, following the `sc-workflow:pr-comments` skill for how each comment is
    written and posted. Rethink decisions and For you findings are staged plain. Auto-staged
    findings carry the `(ai)` decoration. Drop the `[file:line]` prefix on the way across: the comment is anchored to
    that line already, and a line number written into a comment body rots on the next commit. A
@@ -244,7 +248,7 @@ written for the reviewer's judgment. Everything in it is staged on the PR withou
 
 ```
 <ticket key> · Scope: <scope>
-🧭 How it's built
+📖 Explanation           (the path of the explanation file)
 ⚖️ Decisions to judge
 ↩️ Author pushback        (only when someone pushed back)
 👤 For you
@@ -252,38 +256,11 @@ written for the reviewer's judgment. Everything in it is staged on the PR withou
 <status summary>
 ```
 
-### 🧭 How it's built
+### 📖 Explanation
 
-Diagrams first, then two or three sentences, both on **how** the developer built it, written from
-the code. The reviewer has already read the ticket, so never restate what the user sees or what the
-acceptance criteria ask for.
-
-**Diagrams.** Mermaid, one question per diagram, at most 8 nodes. Draw only the ones the PR calls
-for:
-
-- **Flow, before and after.** A sequence diagram of which client calls which endpoint and what that
-  calls, once for the base branch and once for the PR. A new flow gets only the after diagram.
-- **Data model.** An ER diagram of the models and relations the PR adds or changes, only when it
-  has a migration.
-- **Status transitions.** A state diagram, only when the PR adds or changes the transitions of a
-  status field.
-
-A diagram that needs more than 8 nodes is split by question, never grown. A PR with nothing to
-draw, such as a rename or a test-only change, gets no diagram.
-
-**Sentences.** Say what the diagrams cannot: which layer and module owns each new rule, how the
-other layers learn the result (a flag in a response, a template variable, a status), and which
-existing paths stay untouched.
-
-```
-Bad   Non-IH vendors now accept a job with one confirmed click, and RMs get a plain "Manually
-      Confirm" button on the card. IH vendors keep the scheduling flow.
-      (restates the acceptance criteria)
-Good  The backend owns the IH/non-IH split. `requires_an_appointment` in
-      vendor_assignment_helpers.py sends an `appointment_required` flag to the email template and
-      the vendor assignment serializer, and the frontend only branches on that flag. The legacy
-      `vendor-response/` PATCH still handles declines.
-```
+One line: the path of the file from step 8 and what it covers, for example "How the export works,
+PRs 1 to 3: `ignored/<ticket key>-<topic>.md`". Nothing else. Do not explain how the
+solution works in the session.
 
 ### ⚖️ Decisions to judge
 
@@ -403,7 +380,7 @@ Rules:
   it, with its author and date, so the author can check the source.
 - Prefix an uncertain recommendation with **[Question]** to flag it for discussion.
 - No positives, praise, congratulations, or personal messages. Surface only what needs fixing. The
-  "How it's built" section and the Keep decisions are description, not praise.
+  explanation file and the Keep decisions are description, not praise.
 - End with a one or two sentence status summary, for example "3 critical issues to address before
   merge, mostly around input validation and error handling." Never recap every finding.
 
@@ -412,5 +389,5 @@ Rules:
 Direct and practical. No praise, no filler. The job is to surface problems and suggest improvements.
 Explain why something matters when it is not obvious, but do it in the same one-liner.
 
-Do not narrate the review in progress. The first thing the user sees about the review should be the
-review.
+Do not narrate the review in progress, and do not explain how the solution works outside the
+explanation file. The first thing the user sees about the review should be the review.

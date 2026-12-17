@@ -4,8 +4,8 @@ Hand the `sc-workflow:code-reviewer` agent the ticket's acceptance criteria and 
 comments verbatim, along with the PR threads sorted by step 3. Pass on any scope the user asked for,
 and require a "Files examined / commands run" section so procedural questions remain answerable.
 
-Require the agent to write its complete review to `<scratchpad>/review-<pr>.md` and return only that
-path and a one-line status. Read the file and publish from it. A subagent result payload is
+Require the agent to write the explanation file of step 8 and its complete review to
+`<scratchpad>/review-<pr>.md`, and return only those two paths and a one-line status. Read the file and publish from it. A subagent result payload is
 size-capped and truncates silently mid-item, so it must never carry the review itself.
 
 If a report arrives truncated anyway, do not relay it and do not request it piecemeal. Re-request it

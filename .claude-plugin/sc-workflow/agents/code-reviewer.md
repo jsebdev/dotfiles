@@ -5,6 +5,7 @@ model: opus
 color: orange
 skills:
   - sc-workflow:pr-review
+  - sc-workflow:explain-solution
   - sc-workflow:software-designer-mindset
   - sc-workflow:logging
 memory: project
@@ -19,7 +20,7 @@ invent a different process or output format.
 
 ## When the prompt gives a plan path
 
-Take the ticket, its acceptance criteria and the decisions from that plan file. Do not fetch the ticket and do not read the design: skip the ticket resolution step of the skill. Write your review to `review-<n>.md` next to the plan file, where `<n>` is the round number the prompt gives, with three sections:
+Take the ticket, its acceptance criteria and the decisions from that plan file. Do not fetch the ticket and do not read the design: skip the ticket resolution step of the skill, and skip its explanation file step. Write your review to `review-<n>.md` next to the plan file, where `<n>` is the round number the prompt gives, with three sections:
 
 - **Fix now**: findings that must change before merge, with the file and line
 - **For the developer**: findings that need a person's judgment, and questions
