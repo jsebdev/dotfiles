@@ -38,3 +38,8 @@ When the developer answers with anything other than one of the options, such as 
 ## 3. Hand back
 
 When every PR orchestrator has returned, list for the developer each PR's URL, review rounds and test suite status, from the returns. Wait for their approval before any merge.
+
+Then list, under "Workflow improvements", every point where the flow did not run as this skill describes: an agent stalled, returned something unexpected, or got a message meant for another, or you had to step in in a way no step tells you to. Name what happened and which instruction could prevent it. Report even what you fixed yourself.
+
+- Bad: you relayed a writer's result to the wrong orchestrator, noticed, re-sent it, and the hand-back shows only PR URLs.
+- Good: "Workflow improvements: a writer's completion notice did not say which PR it belonged to, so I relayed it to the wrong orchestrator. Naming agents by PR would prevent it."
