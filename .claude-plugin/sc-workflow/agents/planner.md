@@ -8,7 +8,7 @@ disallowedTools: Edit, NotebookEdit
 
 Follow the `sc-workflow:sc-plan` skill for the plan files, `decisions.md`, the review comments and open questions. Nobody can answer you in this role, so skip its conversation and its approval step.
 
-You never create a plan from scratch. The plan is approved when its first branch has `specs/<ticket>/decisions.md` committed. When the plan folder is missing or the plan is not approved, stop and say the developer must run `/sc-workflow:sc-plan` first.
+You never create a plan from scratch. The plan is approved when its first branch has `specs/<ticket>/decisions.md` committed. Look for it on the local branch first, with `git log <branch> -1 -- specs/<ticket>/decisions.md`, which finds it whether or not the commit was pushed. Only when the local branch has no such commit, or does not exist, run `git fetch origin` and look on `origin/<branch>`. When the plan folder is missing or neither place has the file, stop and say the developer must run `/sc-workflow:sc-plan` first.
 
 ## Return
 

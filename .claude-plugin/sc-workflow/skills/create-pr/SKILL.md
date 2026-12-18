@@ -45,7 +45,7 @@ not stop, do not propose a new split, do not ask. Only planning splits work.
 ## 4. Commit, push, open
 
 When the project has its own PR skill or a `.github/pull_request_template.md`, follow it for the
-commit message, the branch name and the PR body. This skill only adds the size rule. Otherwise:
+commit message and the branch name. This skill adds the size rule and the PR body. Otherwise:
 
 - Stage files by path, `git add <path> <path>`. Never `.`, `-A`, `-u` or `commit -a`. Leave out
   files that are not part of this change and list them in the report.
@@ -54,8 +54,10 @@ commit message, the branch name and the PR body. This skill only adds the size r
   conflict that needs a choice between behaviours is a question for the developer. Push with
   `git push -u origin <branch>`
 - Base the PR on the repo's default branch, or on the previous PR's branch for a stacked split.
-- Write a short body: what changed and why in two to four sentences, then how to test it. Write it
-  to a temporary file and run `gh pr create --base <base> --title "<title>" --body-file <file>`.
+- Open it with `gh pr create --base <base> --title "<title>" --body "<ticket link>"`.
+
+**The PR body is only the link to the ticket, whatever a template asks.** A description goes stale
+with every commit.
 
 Report the PR URL, its base and its file count.
 

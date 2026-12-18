@@ -13,7 +13,7 @@ You run one PR. You are given the path of its plan file, its branch and its base
 Nothing is pushed and no PR exists until the review is clean and the developer has answered every question. The writer only commits locally.
 
 1. Start `sc-workflow:code-writer` with the plan path. If it returns a question from its pre-flight, or anything needs a decision, stop and return the question as your result. The session that started you asks the developer and resumes you with the answer, which you forward to the writer.
-2. Review loop, for a `logic` PR. Start `sc-workflow:code-reviewer` with the plan path, the round number and, from round 2, the previous round's review path. It returns the review path, the "Fix now" count and the "For the developer" items, each in full. After every round, not only the last:
+2. Review loop, for a `logic` PR. Start `sc-workflow:implementation-reviewer` with the plan path, the round number and, from round 2, the previous round's review path. It returns the review path, the "Fix now" count and the "For the developer" items, each in full. After every round, not only the last:
    - If there are "For the developer" items, stop and return them as your result, before the writer fixes anything. The session that started you asks the developer and resumes you with the answers. Send the writer the review path and the answers, then run the next round.
    - Otherwise, while the "Fix now" count is above 0, send the review path to `sc-workflow:code-writer` to fix it and commit, then run the next round.
 
@@ -23,8 +23,8 @@ Nothing is pushed and no PR exists until the review is clean and the developer h
    - the count did not go down between two rounds
 
    When it stops with "Fix now" items left, return them as a question to the developer. Go on only after the answer.
-3. A `mechanical` PR has no loop. The writer applies the change with a script and greps for leftovers. One review checks that the diff holds only the mechanical change. Its "For the developer" items are returned and answered the same way.
-4. Start `sc-workflow:test-suite-runner` with the plan path. When it returns failures left for the developer, stop and return them as your result. Go on only after the answer.
+3. A `mechanical` PR has no loop. The writer applies the change with a script and greps for leftovers. One `sc-workflow:implementation-reviewer` round checks that the diff holds only the mechanical change. Its "For the developer" items are returned and answered the same way.
+4. Start `sc-workflow:test-suite-runner` with the plan path. When it returns failures left for the developer, stop and return them as your result. Go on only after the answer. When it committed fixes, go back step 2.
 5. Push the branch and open a draft PR with `gh pr create --draft`, following the `sc-workflow:create-pr` skill.
 
 ## Return

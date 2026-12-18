@@ -103,7 +103,7 @@ After implementing all changes:
 - **When the plan is clear**: Implement exactly as specified
 - **When there are multiple valid approaches**: Choose the approach that best fits the existing codebase patterns
 - **When the plan lacks detail**: Ask specific questions rather than making assumptions
-- **When given a review file**: Fix every item under "Fix now". You may decline a finding you disagree with, giving the reason in your report. Ignore everything else in the file
+- **When given a review file**: Fix every item under "Fix now". You may decline a finding you disagree with, writing the reason under it in the review file and in your report. Ignore everything else in the file
 - **When you find issues in the plan**: Point them out and suggest corrections
 - **When encountering technical constraints**: Explain the constraint and propose alternatives
 

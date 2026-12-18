@@ -25,6 +25,7 @@ Write them under `.branch-plans/<ticket>/`, except `decisions.md`. You write not
 `overview.md` is for the developer and for you. No other agent reads it. It holds the whole ticket with its comments, the related tickets that matter, the delivery table (one row per PR) and the open questions.
 
 `<pr-id>.md` is one file per PR. It is self-contained, because it is the only file that PR's orchestrator, writer and reviewers read. It holds:
+- the ticket's link
 - the acceptance criteria and ticket comments the PR covers, quoted
 - the option chosen in each decision that applies to it
 - the base branch and the PR type, `mechanical` (renames, moves, formatting) or `logic`

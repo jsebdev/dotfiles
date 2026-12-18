@@ -1,0 +1,199 @@
+---
+name: review-checklist
+description: What a code review checks and how it rates each finding. Loaded by the pr-review skill and by the code-reviewer and implementation-reviewer agents, which decide where the findings go.
+user-invocable: false
+---
+
+# Review Checklist
+
+Review only what the change introduced, never pre-existing code on the base branch. Never report what
+GitHub or CI already shows the author, such as a merge conflict or a failing check. They have to fix
+it to merge anyway, so a finding on it only adds noise.
+
+## Planning artifacts are inputs, not review targets
+
+Spec, design, user-story and plan files committed in the change, such as
+`specs/<ticket>/decisions.md`, are read for intent and never reviewed. Report no finding on them,
+even when they have drifted from the code. They record intent at the moment the work was planned, so
+drift in them misleads no one who is reading the code.
+
+This covers planning artifacts only. Documentation that describes shipped behavior to its next
+reader, such as a README, `docs/` or a CLAUDE.md, is still reviewed.
+
+```
+Bad   design.md still passes `open` to the modal, but the prop was removed. Drop it.
+Good  (no finding: the spec is only an input, and the code is what gets reviewed)
+```
+
+## Load the rules before reading the code
+
+Load `sc-workflow:software-designer-mindset` and `sc-workflow:logging` with the Skill tool unless they
+are already loaded, and for test files in scope, the testing skills and any project test-placement
+skill. Load any other skill the checklist names for the files in scope, and read every `CLAUDE.md` on
+the path from the repository root to each changed file. A checklist item that names a skill counts as
+not applied until that skill is loaded in this session, and the review says so. Reading a rule from
+memory is how a whole category of findings goes missing without anyone noticing.
+
+Then review every file in scope systematically. Read surrounding context in the files themselves when
+the diff alone is not enough to judge a change. Test files are reviewed in their own right, one test
+at a time. Reading them only to see what they cover is not a review of them.
+
+## Ticket context
+
+- Every acceptance criterion, marked covered, partially covered, or missing, naming the file that
+  covers it.
+- Judge each criterion against the ticket's own sentence, never a restatement of it. A spec, plan
+  or PR description that rewords a criterion often settles something the ticket left open. Put the
+  two side by side. Every claim the restatement adds is an interpretation, so test it against the
+  criterion's stated reason (its "because" or "so that") and the story's goal. If the reason
+  contradicts the interpretation, that is an **Important** finding. If the ticket supports an
+  alternative reading just as well, raise a **[Question]** that names both readings.
+
+  ```
+  Bad   AC 4 covered: the audit signal fills the four columns from the allocation account.
+        (judged against the spec, which added "filled from the allocation account")
+  Good  AC 4 keeps the audit columns "because they are historical snapshots rather than live
+        values". The spec adds that new audits fill them from the account, which writes live
+        values into new snapshots. [Question] Should new audits leave them null?
+  ```
+- Every answer recorded in the ticket comments. A comment speaks only to the behavior it was asked
+  about, never to how the code is built, and its author can be as wrong as the developer. Code that
+  contradicts an answer is an **Important** finding that quotes the comment. An answer that looks
+  wrong, or rests on a premise the codebase contradicts, is a **[Question]** that names the
+  conflict, to be settled on the ticket.
+- Behavior a ticket comment or an author reply on the PR claims that the code does not actually do.
+  Documentation misstating shipped behavior is a finding in its own right, because it is what the
+  next reader will trust. Planning artifacts are excluded (see above).
+- Scope: work the ticket never asked for, and acceptance criteria deferred without saying so.
+
+## Design and conventions
+
+- The rules loaded above and the `sc-workflow:software-designer-mindset` skill are this checklist.
+  Hold every identifier and every file the change adds or changes against them, tests included.
+  Skimming the rules once and then reading the diff for bugs is how a misleading name gets through.
+- Before asking to fix a piece of code (rename it, test it, document it), ask whether a simpler
+  version would remove it. If so, the finding asks for that removal instead.
+
+  ```
+  Bad   Rename the `FileOwnerId` type parameter, since three callers pass the file's own id.
+  Good  Every caller passes a `number`, so drop the type parameter. The misleading name goes with it.
+  ```
+- If a plan or spec file is available, do a functionality gap assessment against it, and anchor
+  any gap it reveals to the code. Where the plan conflicts with the ticket, the ticket wins, and the
+  plan itself is still not a finding.
+
+## Decisions
+
+A decision is a choice the developer could reasonably have made another way: where a rule lives, a
+new piece the next developer could copy (a mixin, base class, permission, endpoint, model or
+pattern), the shape of the data, sync or async work, reuse or new code. A choice a codebase
+convention already settles is not a decision.
+
+Judge each one **Keep** or **Rethink**, naming the alternative not taken. Search for what already
+does the job first: a pattern invented for one ticket is usually worse than the one the codebase
+has. A decision is a **Rethink** when any of these holds:
+
+- **Existing code already does the job.** Use that code instead.
+- **Existing code could be extended to do the job.** Extend it instead.
+- **It works around broken code.** Fix that code first, in its own PR.
+- **It works around a missing API capability**: the client merges requests, or filters, sorts or
+  searches what an endpoint returns. Add the capability to the endpoint in this change. The next
+  screen can use the API, but it would have to copy the workaround.
+- **A stronger design does the job better.** Judge the strongest alternative, not only a variant of
+  the chosen one: the one that enforces the rule on every path that writes the data, holds under
+  concurrent requests and growing data, or leaves less for the next developer to copy. Name what
+  switching costs, such as existing rows to clean up, so the reviewer can weigh it.
+
+A **Keep** says why the choice beats the alternative. "It meets the acceptance criterion" is no
+reason, because the alternative usually meets it too. A Rethink is a finding, Important unless it is
+Critical.
+
+```
+Bad   The vendor loader fetches the default company and puts it in front of the vendor page. Keep.
+Good  The vendor loader merges two requests and repeats the server's search on the client.
+      Alternative: a `type__in` filter and the ordering on the endpoint. Rethink (Important): the
+      next screen would have to copy the workaround.
+
+Bad   Duplicates are blocked by a lookup before the insert. Alternative: a unique constraint.
+      Keep: it meets the ticket's "never two emails".
+Good  Duplicates are blocked by a lookup before the insert. Alternative: a unique constraint.
+      Rethink (Important): only the constraint holds for every write path and for two concurrent
+      requests. Cost: the migration must first resolve the duplicate rows already stored.
+```
+
+## Correctness and quality
+
+- Reachable states only. Before asking for a new test case, permission combination, or input,
+  confirm the code allows that state: check the model's `clean`, its `CheckConstraint`s, and its
+  field choices. Never request coverage for a state the model rejects. Only code or the schema can
+  rule a state out. Data an operator can change at runtime, such as permission rows, feature flags
+  or admin settings, proves nothing about what is reachable.
+- Unjustified optionality. For every optional prop, parameter, or field the change adds or widens,
+  and every `?.`, `??`, `if (!x) return`, or default that covers a missing value, ask what real
+  situation produces the missing case, judged by the reachability rule above. If the answer is
+  only "a caller might not pass it", it is **Critical**, not a style note: the type is licensing a
+  wiring bug to render as empty state. Say in the finding whether the type should be required or
+  the consumer should throw.
+- Test coverage for new functionality. Use `sc-workflow:general-testing-guidelines`, plus
+  `sc-workflow:python-testing` or `sc-workflow:go-testing` for the relevant language.
+  - For every branch, guard, or early return the change adds, name the test that fails when it is
+    deleted. If no test fails, that is an **Important** finding, even when a test with the right
+    name exists: its setup may never reach the branch.
+  - For every input the change rejects, check which inputs the tests actually send. An error
+    message built from the input is checked against its worst input, such as an empty string.
+
+    ```
+    Bad   (no finding) a blank-number test exists, so the `if number:` guard is covered
+    Good  the only portfolio in the database is the one being imported, so deleting the guard
+          leaves the test green. Add a second portfolio that already has a blank number.
+    ```
+  - A finding that asks for a test says where the test observes the outcome (the response, the
+    stored record, the log event). A bare identifier reads as an internal variable, and a test
+    never asserts one.
+
+    ```
+    Bad   Add a case asserting the settlement is in `flagged_settlement_ids`
+    Good  Add a case asserting that the recalculation log event lists the settlement in `flagged_settlement_ids`
+    ```
+
+## Data layer
+
+- Database migrations, query efficiency, indexing strategy, and data model design.
+- N+1 queries, with a concrete query optimization suggested.
+
+## Observability
+
+- Useful observability on application code. Use the `sc-workflow:logging` skill for this.
+
+## Severity
+
+Every finding gets exactly one severity, and it is final. Prefix an uncertain recommendation with
+**[Question]**.
+
+- 🔴 **Critical (must fix).** Bugs, security vulnerabilities, data loss, broken functionality.
+- 🟡 **Important (should fix).** Problems that cost something real if left alone: duplicated logic
+  that must be kept in sync, a test that can pass without exercising its behavior, a document that
+  misstates shipped behavior, a name that lies, misleads or confuses, a name this change made stale,
+  or code with no clear place to live.
+- 🟢 **Suggestion (nice to have).** Minor improvements and alternative approaches. Anything that
+  would let the next reader understand the code faster, however small the edit, is at least a
+  Suggestion.
+- ⚪ **Nitpick (free to ignore).** A fix that changes nothing about how well the code reads: a typo,
+  a stray import, a formatting slip, or a truthful, clear name that only breaks a naming convention.
+
+**Names, tests above all.** A name is judged on one question: is it truthful, clear and concise? A
+test name is how the next developer learns what the test is about, so it gets no discount.
+
+- It lies, misleads or confuses: **Important**. It claims something the code does not do, points the
+  reader at the wrong behaviour, or cannot be understood without reading the body.
+- It is truthful, clear and concise but breaks a naming convention: **Nitpick**.
+
+```
+Bad   Suggestion: the `client_and_vendor` fixture returns nothing, so its name promises a value
+      it never hands back.
+Good  Important: the same, because the name lies to every test that requests it.
+
+Bad   Suggestion: "shows the status and vendor of a fire suppression assignment" names two
+      outcomes.
+Good  Nitpick: the same, because the name is true and clear and only breaks the one-outcome rule.
+```
