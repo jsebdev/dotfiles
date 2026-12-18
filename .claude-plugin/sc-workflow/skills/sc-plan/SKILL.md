@@ -20,13 +20,14 @@ Before reading any code, run `git fetch origin` and fast-forward the checkout to
 
 ## Plan files
 
-Write them under `.branch-plans/<ticket>/`, except `decisions.md`. You write nothing else.
+Write them under `.branch-plans/<ticket>/`, except `design.md` and `decisions.md`. You write nothing else.
 
 `overview.md` is for the developer and for you. No other agent reads it. It holds the whole ticket with its comments, the related tickets that matter, the delivery table (one row per PR) and the open questions.
 
 `<pr-id>.md` is one file per PR. It is self-contained, because it is the only file that PR's orchestrator, writer and reviewers read. It holds:
 - the ticket's link
 - the acceptance criteria and ticket comments the PR covers, quoted
+- the parts of `design.md` it delivers, quoted
 - the option chosen in each decision that applies to it
 - the base branch and the PR type, `mechanical` (renames, moves, formatting) or `logic`
 - the files it touches and what changes in each
@@ -36,7 +37,7 @@ Write them under `.branch-plans/<ticket>/`, except `decisions.md`. You write not
 - what it may assume about the PRs before it
 - the review comments to address, each quoted with its link and the change it needs
 
-`decisions.md` records only the options considered and discarded, and why, for reviewers and later developers. A decision with no discarded option gets no entry. It is the only plan file that gets committed, as `specs/<ticket>/decisions.md` on the first branch: the branch of the earliest PR of this run that is not merged yet. Until the developer approves the PR list, keep it in `.branch-plans/<ticket>/`. One entry per decision:
+`design.md` describes what is built, following the `sc-workflow:design-doc` skill. `decisions.md` records only the options considered and discarded, and why. A decision with no discarded option gets no entry. Both are for reviewers and later developers, and they are the only plan files that get committed, as `specs/<ticket>/design.md` and `specs/<ticket>/decisions.md` on the first branch: the branch of the earliest PR of this run that is not merged yet. Until the developer approves the plan, keep them in `.branch-plans/<ticket>/`. One `decisions.md` entry per decision:
 
 ```markdown
 ## D4. Rounding of partial refunds
@@ -67,15 +68,15 @@ Given PR numbers, read their unresolved review threads and add each comment to i
 
 ## Decisions
 
-Whenever the developer takes a decision, log it in `decisions.md` at once with the option chosen and each option discarded and why, update every PR file it affects and re-check the plan. Once the first branch has `decisions.md`, commit and push each change to it there.
+Whenever the developer takes a decision, log it in `decisions.md` at once with the option chosen and each option discarded and why, update `design.md` and every PR file it affects and re-check the plan. Once the first branch has the two files, commit and push each change to them there.
 
 - Bad: the developer asks why you chose A over B, hears the answer and says "keep A". You carry on and `decisions.md` never records that B was discarded.
 - Good: you log "Developer keeps A. B is discarded because <their reason>" before the next step.
 
 ## Approval
 
-Stop planning only when no question is open. Show the developer the PR list, one line per PR: id, branch, base, type, file count. Wait for their approval. Once approved the split stands, whatever size a PR ends up.
+Stop planning only when no question is open. Show the developer `design.md` and the PR list, one line per PR: id, branch, base, type, file count. Wait for their approval. Once approved the split stands, whatever size a PR ends up.
 
-On approval, create the first branch if it does not exist, move `decisions.md` to `specs/<ticket>/` on it, and commit and push it following section 4 of the `sc-workflow:create-pr` skill. Use the worktree that has the branch checked out, or a new one. Then tell the developer to start the build with `/sc-workflow:sc-implement <ticket>`.
+On approval, create the first branch if it does not exist, move `design.md` and `decisions.md` to `specs/<ticket>/` on it, and commit and push it following section 4 of the `sc-workflow:create-pr` skill. Use the worktree that has the branch checked out, or a new one. Then tell the developer to start the build with `/sc-workflow:sc-implement <ticket>`.
 
-Stop and say so when the ticket or its design cannot be read. Never plan from a partial ticket.
+Stop and say so when the ticket or its designs in the design tool cannot be read. Never plan from a partial ticket.

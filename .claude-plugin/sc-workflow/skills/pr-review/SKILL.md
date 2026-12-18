@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request against its base branch and return severity-grouped, actionable feedback following the project's conventions. Use when the user invokes /sc-workflow:pr-review, asks for a PR review, asks for feedback on changes they just finished, or asks to review only part of a PR such as certain files, directories, or concerns. Covers ticket resolution, target resolution, scoping the review, the explanation file, the output format, and staging the feedback as comments on the PR.
+description: Review a pull request against its base branch and return severity-grouped, actionable feedback following the project's conventions. Use when the user invokes /sc-workflow:pr-review, asks for a PR review, asks for feedback on changes they just finished, or asks to review only part of a PR such as certain files, directories, or concerns. Covers ticket resolution, target resolution, scoping the review, the design and decisions files, the output format, and staging the feedback as comments on the PR.
 ---
 
 # PR Review
@@ -96,17 +96,17 @@ of these apply:
    makes about the code must hold in the current diff. If the discussion cannot be fetched, stop,
    say why, and ask the user how to proceed. A review that ignores the earlier rounds repeats
    settled points and misses the ones the author declined.
-4. **Fetch the changes** against the base branch with `gh pr diff` and `gh pr view`.
-5. **Apply the scope.** List the changed files with `gh pr diff <number> --name-only`, then reduce
+4. **Read `specs/<ticket>/design.md` and `specs/<ticket>/decisions.md`, also before the diff.**
+   They sit on the first branch of the stack: follow `baseRefName` down from this PR to the PR
+   based on the default branch, and read them there with `git show origin/<branch>:<path>`, or
+   from the default branch once that PR is merged. When neither file exists, review the code alone.
+5. **Fetch the changes** against the base branch with `gh pr diff` and `gh pr view`.
+6. **Apply the scope.** List the changed files with `gh pr diff <number> --name-only`, then reduce
    that list to the files a path scope selects. Reduce the checklist to the sections a focus scope
    selects. Confirm both in one line before reviewing, for example "Reviewing 4 of 23 changed files
    under `api/`, security checks only."
-6. **Review the files in scope with `sc-workflow:review-checklist`.** Load it with the Skill tool
+7. **Review the files in scope with `sc-workflow:review-checklist`.** Load it with the Skill tool
    unless it is already loaded, and follow it.
-7. **Write the explanation file** with the `sc-workflow:explain-solution` skill, covering the PR, or
-   the whole stack when the PRs extend each other, named `ignored/<ticket key>-<what it explains>.md`.
-   It is the only place the review explains how the solution is built: the session review never
-   does, it only gives the file's path. Decisions and findings stay out of it.
 8. **Compile the feedback** in the order the Output Format gives, written to
    `<scratchpad>/review-<pr>.md`. That file is the single source the review is published from. It
    holds the full Auto-staged list.
@@ -119,7 +119,8 @@ of these apply:
    that line already, and a line number written into a comment body rots on the next commit. A
    finding that names no file and line stays in the session review only, and you say which ones
    those were. Never stage a finding an existing thread already raises, answered or not. Point to
-   that thread in the session review instead. Never stage a finding on a planning artifact.
+   that thread in the session review instead. A finding on `design.md` or `decisions.md` is
+   anchored on the PR whose diff adds the file.
 
 ## Output Format
 
@@ -128,7 +129,7 @@ written for the reviewer's judgment. Everything in it is staged on the PR withou
 
 ```
 <ticket key> · Scope: <scope>
-📖 Explanation           (the path of the explanation file)
+📐 Design                (the path of design.md)
 ⚖️ Decisions to judge
 ↩️ Author pushback        (only when someone pushed back)
 👤 For you
@@ -136,11 +137,10 @@ written for the reviewer's judgment. Everything in it is staged on the PR withou
 <status summary>
 ```
 
-### 📖 Explanation
+### 📐 Design
 
-One line: the path of the file from step 7 and what it covers, for example "How the export works,
-PRs 1 to 3: `ignored/<ticket key>-<topic>.md`". Nothing else. Do not explain how the
-solution works in the session.
+One line: the path of `design.md` with the branch it was read from, or "No design file". Do not
+explain how the solution works in the session.
 
 ### ⚖️ Decisions to judge
 
@@ -189,7 +189,7 @@ Rules:
 - For a finding that comes from ticket context, cite the acceptance criterion or the comment behind
   it, with its author and date, so the author can check the source.
 - No positives, praise, congratulations, or personal messages. Surface only what needs fixing. The
-  explanation file and the Keep decisions are description, not praise.
+  Keep decisions are description, not praise.
 - End with a one or two sentence status summary, for example "3 critical issues to address before
   merge, mostly around input validation and error handling." Never recap every finding.
 
@@ -198,5 +198,5 @@ Rules:
 Direct and practical. No praise, no filler. The job is to surface problems and suggest improvements.
 Explain why something matters when it is not obvious, but do it in the same one-liner.
 
-Do not narrate the review in progress, and do not explain how the solution works outside the
-explanation file. The first thing the user sees about the review should be the review.
+Do not narrate the review in progress, and do not explain how the solution works. The first thing
+the user sees about the review should be the review.

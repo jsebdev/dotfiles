@@ -1,14 +1,14 @@
 ---
 name: explain-solution
-description: Write a detailed, plain-language file that explains how a solution works, with Mermaid flow diagrams, so a person can understand code they did not write. Use when asked to explain how a pull request, branch, stack of PRs, feature or flow works, when a reader says they do not understand how something works, or when another skill, such as pr-review, needs the solution explained.
+description: Write a detailed, plain-language file that explains how a pull request, branch, stack of PRs, feature or flow works, with Mermaid flow diagrams, so a person can understand code they did not write. Runs only when the developer types /sc-workflow:explain-solution.
+disable-model-invocation: true
 ---
 
 # Explain a solution
 
 The explanation lives in one local markdown file, never in the chat. The reader opens it in their
 editor, reads it top to bottom, and ends up able to say how the solution works and where each thing
-lives. In the chat, give the file path, one line on what it covers, and whatever the calling skill
-asks for.
+lives. In the chat, give the file path, and one line on what it covers.
 
 ## Where it goes and what it is read from
 
@@ -62,37 +62,8 @@ In this order. Drop a section the solution has no part in.
 
 ## Diagrams
 
-Mermaid. Load `sc-workflow:mermaid-diagrams` first, and never claim a diagram renders unless you
-rendered it. Draw only the diagrams the solution calls for:
-
-- **Flow**: a sequence diagram of who calls what, in order. A changed flow gets a before and an
-  after diagram. Dashed arrows for returns and work queued for later.
-- **Stage with branches, loops or retries**: a flowchart.
-- **Data**: an ER diagram of the models and relations added or changed.
-- **Status**: a state diagram, only when transitions of a status field change.
-
-One question per diagram. A flowchart has at most 10 nodes and a sequence diagram at most 15
-messages. A diagram that needs more is split by question.
-
-**Every arrow carries a label** that says what travels along it or why the next step follows: the
-message, the column it reads, the condition. An arrow with no label is a defect.
-
-When two arrows leave a node and meet again, label each with what that branch produces, and write
-under the diagram whether it is a choice (only one branch runs) or a join (both must finish first).
-A branch of a decision is labeled with its condition.
-
-```
-Bad   StoredRow --> ResolvePath
-      StoredRow --> BuildRequest
-      ResolvePath --> MakeViewset
-      BuildRequest --> MakeViewset
-
-Good  StoredRow -->|request_path column| ResolvePath
-      StoredRow -->|filters and requested_by columns| BuildRequest
-      ResolvePath -->|the class to instantiate| MakeViewset
-      BuildRequest -->|the request it will serve| MakeViewset
-      Under it: "Not a choice. Both are needed to create the viewset, so the arrows meet there."
-```
+Load `sc-workflow:mermaid-diagrams` first and follow it. Draw only the diagrams the solution
+calls for.
 
 ## Before you finish
 

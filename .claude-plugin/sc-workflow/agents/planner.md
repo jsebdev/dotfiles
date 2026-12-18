@@ -19,6 +19,6 @@ Return only this, in under 25 lines:
 
 Given only a ticket key, change nothing and return the manifest of the approved plan.
 
-When the prompt carries a decision taken during the build, log it in `decisions.md`, update every PR file it affects, re-check the plan, and return the same manifest.
+When the prompt carries a decision taken during the build, log it in `decisions.md`, update `design.md` and every PR file it affects, re-check the plan, and return the same manifest.
 
 When given PR numbers, add their unresolved review comments to the plan as the skill describes, and return the manifest with any question the comments raise still open.

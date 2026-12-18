@@ -10,21 +10,6 @@ Review only what the change introduced, never pre-existing code on the base bran
 GitHub or CI already shows the author, such as a merge conflict or a failing check. They have to fix
 it to merge anyway, so a finding on it only adds noise.
 
-## Planning artifacts are inputs, not review targets
-
-Spec, design, user-story and plan files committed in the change, such as
-`specs/<ticket>/decisions.md`, are read for intent and never reviewed. Report no finding on them,
-even when they have drifted from the code. They record intent at the moment the work was planned, so
-drift in them misleads no one who is reading the code.
-
-This covers planning artifacts only. Documentation that describes shipped behavior to its next
-reader, such as a README, `docs/` or a CLAUDE.md, is still reviewed.
-
-```
-Bad   design.md still passes `open` to the modal, but the prop was removed. Drop it.
-Good  (no finding: the spec is only an input, and the code is what gets reviewed)
-```
-
 ## Load the rules before reading the code
 
 Load `sc-workflow:software-designer-mindset` and `sc-workflow:logging` with the Skill tool unless they
@@ -63,7 +48,7 @@ at a time. Reading them only to see what they cover is not a review of them.
   conflict, to be settled on the ticket.
 - Behavior a ticket comment or an author reply on the PR claims that the code does not actually do.
   Documentation misstating shipped behavior is a finding in its own right, because it is what the
-  next reader will trust. Planning artifacts are excluded (see above).
+  next reader will trust.
 - Scope: work the ticket never asked for, and acceptance criteria deferred without saying so.
 
 ## Design and conventions
@@ -78,9 +63,6 @@ at a time. Reading them only to see what they cover is not a review of them.
   Bad   Rename the `FileOwnerId` type parameter, since three callers pass the file's own id.
   Good  Every caller passes a `number`, so drop the type parameter. The misleading name goes with it.
   ```
-- If a plan or spec file is available, do a functionality gap assessment against it, and anchor
-  any gap it reveals to the code. Where the plan conflicts with the ticket, the ticket wins, and the
-  plan itself is still not a finding.
 
 ## Decisions
 
@@ -103,6 +85,17 @@ has. A decision is a **Rethink** when any of these holds:
   the chosen one: the one that enforces the rule on every path that writes the data, holds under
   concurrent requests and growing data, or leaves less for the next developer to copy. Name what
   switching costs, such as existing rows to clean up, so the reviewer can weigh it.
+
+When the change comes with a `design.md` and a `decisions.md`, read them before the code. Every
+choice the design makes is a decision, judged before any code finding because it costs the most to
+change after merge. Code that departs from the design is a finding. A Rethink toward an option
+`decisions.md` discarded cites the entry and answers its "Why not".
+
+```
+Bad   Rethink (Important): a unique constraint instead of the lookup before the insert.
+Good  Rethink (Important), against D4: a unique constraint. D4 discarded it because stored
+      duplicates block the migration, but the migration can merge them first.
+```
 
 A **Keep** says why the choice beats the alternative. "It meets the acceptance criterion" is no
 reason, because the alternative usually meets it too. A Rethink is a finding, Important unless it is

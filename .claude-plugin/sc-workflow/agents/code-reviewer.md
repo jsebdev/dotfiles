@@ -6,7 +6,6 @@ color: orange
 skills:
   - sc-workflow:pr-review
   - sc-workflow:review-checklist
-  - sc-workflow:explain-solution
   - sc-workflow:software-designer-mindset
   - sc-workflow:logging
 memory: project
