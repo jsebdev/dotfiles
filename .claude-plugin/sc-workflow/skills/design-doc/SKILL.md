@@ -30,7 +30,7 @@ Load `sc-workflow:mermaid-diagrams` and follow it. Each section opens with a dia
 Drop a section the ticket has no part in. A bug fix can be one diagram and three lines.
 
 1. Title, ticket link, and one sentence on what the solution does.
-2. The whole solution in one diagram.
+2. An overview diagram: one box per part and what passes between them. When it outgrows the diagram limits, group parts into fewer boxes, never split it: their detail goes in Flows.
 3. Data: an ER diagram, then one table per new or changed model: column, what it holds, an example.
 4. Contracts: one table per boundary.
 5. Flows: one diagram per flow, and one per stage with branches or retries.
