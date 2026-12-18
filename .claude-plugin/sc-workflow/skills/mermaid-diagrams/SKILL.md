@@ -30,7 +30,6 @@ Good  StoredRow -->|request_path column| ResolvePath
       StoredRow -->|filters and requested_by columns| BuildRequest
       ResolvePath -->|the class to instantiate| MakeViewset
       BuildRequest -->|the request it will serve| MakeViewset
-      Under it: "Not a choice. Both are needed to create the viewset, so the arrows meet there."
 ```
 
 ## Ids that render
@@ -49,5 +48,3 @@ Keywords to avoid as ids:
 
 - Sequence diagrams: `link`, `links`, `properties`, `details`, `note`, `end`, `loop`, `alt`, `else`, `opt`, `par`, `and`, `rect`, `critical`, `break`, `box`, `activate`, `deactivate`, `title`, `autonumber`
 - Flowcharts: `end`, `subgraph`, `graph`, `flowchart`, `style`, `class`, `classDef`, `click`, `linkStyle`
-
-Never claim a diagram renders unless you rendered it.
