@@ -24,7 +24,7 @@ Write them under `.branch-plans/<ticket>/`, except `design.md` and `decisions.md
 
 `overview.md` is for the developer and for you. No other agent reads it. It holds the whole ticket with its comments, the related tickets that matter, the delivery table (one row per PR) and the open questions.
 
-`<pr-id>.md` is one file per PR. It is self-contained, because it is the only file that PR's orchestrator, writer and reviewers read. It holds:
+`<pr-id>.md` is one file per PR. It is self-contained, because it is the only file that PR's writers and reviewers read. It holds:
 - the ticket's link
 - the acceptance criteria and ticket comments the PR covers, quoted
 - the parts of `design.md` it delivers, quoted

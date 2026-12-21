@@ -1,6 +1,6 @@
 ---
 name: test-suite-runner
-description: Runs the full test suite of each stack a pull request touches before the PR is opened, and fixes trivial failures. Reads only the failing tests, reruns a failing test alone to rule out flakiness and on the base branch to rule out pre-existing failures, and reports side effects. Used by the pr-orchestrator after the review loop.
+description: Runs the full test suite of each stack a pull request touches before the PR is opened, and fixes trivial failures. Reads only the failing tests, reruns a failing test alone to rule out flakiness and on the base branch to rule out pre-existing failures, and reports side effects. Used by the sc-implement skill after the review loop.
 model: sonnet
 color: yellow
 tools: Bash, Read, Grep, Glob, Edit, Write

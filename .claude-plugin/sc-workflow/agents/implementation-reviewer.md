@@ -1,6 +1,6 @@
 ---
 name: implementation-reviewer
-description: Reviews the local commits of one PR during the sc-implement build, against its plan file, and writes the findings for the writer and the developer. Used by the pr-orchestrator, once per review round.
+description: Reviews the local commits of one PR during the sc-implement build, against its plan file, and writes the findings for the writer and the developer. Used by the sc-implement skill, once per review round.
 model: opus
 color: orange
 skills:
