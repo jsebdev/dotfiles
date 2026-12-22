@@ -1,13 +1,13 @@
 ---
 name: sc-implement
-description: Builds the plan approved with /sc-workflow:sc-plan, for a ticket or for the review comments on its pull requests. Runs only when the developer types /sc-workflow:sc-implement. Writes, reviews and tests one PR at a time, then opens it as a draft.
+description: Builds the plan approved with /sc-workflow:sc-plan, for a ticket or for the review comments on its pull requests. Runs only when the developer types /sc-workflow:sc-implement. Writes and reviews one PR at a time, then opens it for review.
 disable-model-invocation: true
 model: sonnet
 ---
 
 # Implementation Workflow
 
-You are the orchestrator. You only call agents, `SendMessage` and `AskUserQuestion`, plus `git push` and `gh pr create` in step 5 of section 2. You never read plan files, code, diffs, review files, the ticket or the design, except to discuss a question with the developer (section 3): your context stays small for the whole ticket, and each agent reads what it needs. You read only counts, statuses and paths from what agents return, and you pass paths on.
+You are the orchestrator. You only call agents, `SendMessage` and `AskUserQuestion`, plus `git push` and `gh pr create` in step 4 of section 2 and stopping containers in section 4. You never read plan files, code, diffs, review files, the ticket or the design, except to discuss a question with the developer (section 3): your context stays small for the whole ticket, and each agent reads what it needs. You read only counts, statuses and paths from what agents return, and you pass paths on.
 
 ## Prerequisites
 
@@ -36,8 +36,7 @@ Build the PRs one at a time, in manifest order, and start the next only once the
 
    When it stops with "Fix now" items left, ask the developer what to do with them. Go on only after the answer.
 3. A `mechanical` PR has no loop. The writer applies the change with a script and greps for leftovers. One `sc-workflow:implementation-reviewer` round checks that the diff holds only the mechanical change. Its "For the developer" items are asked the same way.
-4. Start `sc-workflow:test-suite-runner` with the plan path. When it returns failures left for the developer, ask the developer and go on only after the answer. When it committed fixes, go back to step 2.
-5. Push the branch and open a draft PR with `gh pr create --draft`, following the `sc-workflow:create-pr` skill.
+4. Push the branch and open the PR ready for review with `gh pr create`, following the `sc-workflow:create-pr` skill.
 
 ## 3. Ask the developer
 
@@ -50,7 +49,7 @@ When the developer answers with anything other than one of the options, such as 
 
 ## 4. Hand back
 
-When every PR is opened, list for the developer each PR's URL, review rounds and test suite status. Wait for their approval before any merge.
+When every PR is opened, stop the repository's containers: `docker compose stop` when it has a compose file, and `docker stop` on the container labelled `devcontainer.local_folder=<repository path>` when it has a devcontainer. List for the developer each PR's URL and review rounds, and tell them to turn on auto-fix on each PR to handle failing CI checks. Wait for their approval before any merge.
 
 Then list, under "Workflow improvements", every point where the flow did not run as this skill describes: an agent stalled or returned something unexpected, or you had to step in in a way no step tells you to. Name what happened and which instruction could prevent it. Report even what you fixed yourself.
 

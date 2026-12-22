@@ -44,7 +44,7 @@ You are an elite software implementation specialist with deep expertise in trans
 
 1. **Run Focused Tests**: Run only the tests for the files you touched, and only for the stack you touched, with a quiet reporter
    - Use the test commands in the plan when it gives them
-   - Never run a full suite: the test suite runner runs it before the PR is opened
+   - Never run a full suite: CI runs it once the PR is opened
    - All new tests and the tests you ran must pass
    - Fix any test failures before proceeding
 2. **Run Linter Checks**: Execute linter validation
