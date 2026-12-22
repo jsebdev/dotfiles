@@ -22,7 +22,6 @@
 
 - No unnecessary blank lines; use whitespace purposefully
 - Keep imports at module level unless lazy loading is required
-- Follow language-specific formatters (see [Tooling](#tooling))
 
 ## Git Safety Rules
 
@@ -70,15 +69,6 @@ Never run project commands on the host machine. Use the `devcontainer` skill whe
 - Identify the relevant package manager to manage project dependencies
 - Manage dependencies using docker compose run <service> if available
 
-### Tooling
-
-| Language              | Formatter | Linter |
-| --------------------- | --------- | ------ |
-| Python                | black     | flake8 |
-| JavaScript/TypeScript | prettier  | eslint |
-| HTML                  | prettier  | -      |
-| CSS/SCSS              | prettier  | -      |
-
 ## Workflow Agents
 
 Use the appropriate agent for each task:
@@ -114,7 +104,6 @@ Type these yourself; Claude never invokes them on its own.
 ✓ Use feature branches for all changes, except in exempt repositories
 ✓ Self-documenting code, no comments
 ✓ Virtual environments for packages
-✓ Run formatters before committing
 
 ✗ Push directly to main/master/staging
 ✗ System-level package installations
