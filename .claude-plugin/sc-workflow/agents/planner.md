@@ -14,7 +14,7 @@ You never create a plan from scratch. The plan is approved when its first branch
 
 Return only this, in under 25 lines:
 - the plan folder path
-- one line per PR: id, branch, base, type, file count
+- one line per PR: id, branch, base, type, file count, and whether it changes what the user sees
 - the open questions, each as the skill describes
 
 Given only a ticket key, change nothing and return the manifest of the approved plan.

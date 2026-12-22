@@ -30,6 +30,7 @@ Write them under `.branch-plans/<ticket>/`, except `design.md` and `decisions.md
 - the parts of `design.md` it delivers, quoted
 - the option chosen in each decision that applies to it
 - the base branch and the PR type, `mechanical` (renames, moves, formatting) or `logic`
+- whether it changes what the user sees in the browser
 - the files it touches and what changes in each
 - the focused test commands, for the files it touches and only the stack it touches, with quiet reporters
 - the design node ids it needs

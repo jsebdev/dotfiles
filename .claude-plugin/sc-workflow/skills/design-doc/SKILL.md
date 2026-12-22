@@ -34,4 +34,4 @@ Drop a section the ticket has no part in. A bug fix can be one diagram and three
 3. Data: an ER diagram, then one table per new or changed model: column, what it holds, an example.
 4. Contracts: one table per boundary.
 5. Flows: one diagram per flow, and one per stage with branches or retries.
-6. Delivery: one line per PR, with the parts it delivers.
+6. Delivery: one line per PR, with the parts it delivers and any effect it has outside the ticket, such as a defect it also repairs.

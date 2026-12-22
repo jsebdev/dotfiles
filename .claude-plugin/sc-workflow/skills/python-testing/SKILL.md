@@ -35,39 +35,18 @@ def db_connection():
 
 ## Mocking
 
-Prefer pytest-mock mocker over unittest.mock. Do not use `@mock.patch` decorators and `with mock.patch`context managers - use `mocker.patch` instead.
-
-```python
-def test_api_call(mocker):
-    mock_get = mocker.patch('requests.get')
-    mock_get.return_value.json.return_value = {'data': 'test'}
-```
-
-Combine with fixtures for reusability:
+Use the mocking tool the project's tests already use, and never add a dependency for it. Patch the name where the code under test looks it up, and let a fixture undo the patch instead of a decorator or a `with` block.
 
 ```python
 @pytest.fixture
-def mock_api(mocker):
-    return mocker.patch('app.external_api.call')
+def fetch_forecast(monkeypatch):
+    fetch_forecast = Mock(return_value={"temperature": 25})
+    monkeypatch.setattr("app.weather.fetch_forecast", fetch_forecast)
+    return fetch_forecast
 
-def test_feature(mock_api):
-    mock_api.return_value = {'status': 'ok'}
-    # test code
-    mock_api.assert_called_once_with(expected_args)
-```
-
-Use monkeypatch when appropriate:
-
-```python
-def fake_get(url):
-    class FakeResponse:
-        def json(self):
-            return {"temperature": 25}
-    return FakeResponse()
-
-def test_get_temperature(monkeypatch):
-    monkeypatch.setattr("app.weather.requests.get", fake_get)
+def test_returns_the_forecast_temperature(fetch_forecast):
     assert get_temperature("London") == 25
+    fetch_forecast.assert_called_once_with("London")
 ```
 
 ## External Services
@@ -75,11 +54,11 @@ def test_get_temperature(monkeypatch):
 Never call external services (APIs, databases, networks). Always mock external dependencies and assert correct calls:
 
 ```python
-def test_send_email(mocker):
-    mock_smtp = mocker.patch('smtplib.SMTP')
-    send_notification('user@example.com')
-    mock_smtp.assert_called_once()
-    mock_smtp.return_value.send_message.assert_called_once()
+def test_sends_one_email(monkeypatch):
+    smtp = Mock()
+    monkeypatch.setattr("app.notifications.SMTP", smtp)
+    send_notification("user@example.com")
+    smtp.return_value.send_message.assert_called_once()
 ```
 
 ## Parametrization
@@ -106,7 +85,7 @@ def test_factorial(input, expected):
 - [ ] Using pytest
 - [ ] Checked for existing reusable fixtures
 - [ ] Fixtures have appropriate scope
-- [ ] Using `mocker` fixture instead of `@patch` decorators
+- [ ] Mocks use the tool the project already has, and no new dependency
 - [ ] External services are mocked
 - [ ] Mock assertions verify correct calls
 - [ ] Parametrized tests for multiple scenarios
@@ -115,12 +94,15 @@ def test_factorial(input, expected):
 ## Example Structure
 
 ```python
+from unittest.mock import Mock
+
 import pytest
 
-@pytest.fixture(scope="module")
-def api_client(mocker):
-    """Reusable mocked API client"""
-    return mocker.patch('app.api.Client')
+@pytest.fixture
+def api_client(monkeypatch):
+    api_client = Mock()
+    monkeypatch.setattr("app.api.client", api_client)
+    return api_client
 
 @pytest.mark.parametrize("status_code,expected", [
     (200, "success"),

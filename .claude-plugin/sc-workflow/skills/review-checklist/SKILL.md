@@ -10,6 +10,16 @@ Review only what the change introduced, never pre-existing code on the base bran
 GitHub or CI already shows the author, such as a merge conflict or a failing check. They have to fix
 it to merge anyway, so a finding on it only adds noise.
 
+Never report formatting, except lines the change reformats without needing to touch them.
+
+Before a finding asks for a library, fixture or tool, check that the project already has it. If not,
+ask for the same result with what the project has.
+
+```
+Bad   Freeze the clock with a time-mocking library. (the project does not install one)
+Good  Pass the date in, as the other tests in this folder do, so the test does not depend on today.
+```
+
 ## Load the rules before reading the code
 
 Load `sc-workflow:software-designer-mindset` and `sc-workflow:logging` with the Skill tool unless they
@@ -172,7 +182,7 @@ Every finding gets exactly one severity, and it is final. Prefix an uncertain re
   would let the next reader understand the code faster, however small the edit, is at least a
   Suggestion.
 - ⚪ **Nitpick (free to ignore).** A fix that changes nothing about how well the code reads: a typo,
-  a stray import, a formatting slip, or a truthful, clear name that only breaks a naming convention.
+  a stray import, or a truthful, clear name that only breaks a naming convention.
 
 **Names, tests above all.** A name is judged on one question: is it truthful, clear and concise? A
 test name is how the next developer learns what the test is about, so it gets no discount.

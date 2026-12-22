@@ -1,6 +1,6 @@
 {
   "name": "sc-workflow",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "Sebastian Caicedo's implementation workflow: plan, implement, test, open a pull request, and review it, with its own agents and skills",
   "author": {
     "name": "Sebastian Caicedo",
